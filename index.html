@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg: #f6f4ef;
@@ -723,6 +724,91 @@
       flex-wrap: wrap;
     }
 
+    /* ---------- BULK IMPORT ---------- */
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .seg-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 26px 18px;
+      text-align: center;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .dropzone strong { display: block; font-size: 14px; color: var(--text); margin-bottom: 4px; }
+    .dropzone span { font-size: 12.5px; color: var(--text-subtle); }
+    .bulk-guide {
+      background: var(--gold-soft);
+      border: 1px solid #ecd5a2;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: #6b4910;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bulk-cols { font-size: 12px; color: #7c5819; margin-top: 4px; line-height: 1.5; }
+    .bulk-preview-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      max-height: 290px;
+      overflow: auto;
+      margin-top: 10px;
+    }
+    .bulk-preview-wrap table { min-width: 620px; }
+    .bulk-preview-wrap thead th { position: sticky; top: 0; z-index: 2; padding: 8px 10px; }
+    .bulk-preview-wrap tbody td { padding: 7px 10px; font-size: 12.5px; }
+    .bulk-options {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .bulk-options code {
+      background: #efeae0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11.5px;
+    }
+
     /* ---------- TOAST ---------- */
     #toast-container {
       position: fixed;
@@ -1035,7 +1121,10 @@
             <h2>Centers, Sub-Center & Satsang Points</h2>
             <p>Placeholder naamon ko Edit button se apne Balaghat ke asli naamon se replace kar dein.</p>
           </div>
-          <button class="btn btn-primary" id="btn-add-center">+ Add Location</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft" id="btn-bulk-centers">⇪ Bulk Import (Excel/CSV)</button>
+            <button class="btn btn-primary" id="btn-add-center">+ Add Location</button>
+          </div>
         </div>
 
         <div class="summary-strip" id="centers-summary"></div>
@@ -1078,6 +1167,7 @@
             <p>Valid Till date dalne par exactly <strong>1 mahine pehle</strong> apne aap alert aur Days Left dikhne lagega.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft" id="btn-bulk-sewadars">⇪ Bulk Import (Excel/CSV)</button>
             <button class="btn btn-outline" id="sewadars-export-csv">Export CSV</button>
             <button class="btn btn-primary" id="btn-add-sewadar">+ Add Sewadar</button>
           </div>
@@ -1577,6 +1667,94 @@
     </div>
   </div>
 
+  <!-- ================= MODAL: BULK IMPORT (EXCEL / CSV / PASTE) ================= -->
+  <div id="modal-bulk" class="modal-backdrop hidden">
+    <div class="modal wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="mb-title">Bulk Import</h3>
+          <div id="mb-subtitle" style="font-size:12px;color:var(--text-subtle);margin-top:2px;"></div>
+        </div>
+        <button class="modal-close" data-close="modal-bulk">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="bulk-guide">
+          <div style="flex:1;min-width:220px;">
+            <strong id="mb-guide-title">Sample Template Download Karein</strong>
+            <div class="bulk-cols" id="mb-guide-cols"></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold btn-sm" id="mb-dl-xlsx">⬇ Excel Template (.xlsx)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="mb-dl-csv">⬇ CSV Template</button>
+          </div>
+        </div>
+
+        <div class="seg-tabs">
+          <button type="button" class="seg-tab active" data-mbmode="file">Upload File (.xlsx / .csv)</button>
+          <button type="button" class="seg-tab" data-mbmode="paste">Paste from Excel / WhatsApp</button>
+        </div>
+
+        <div id="mb-pane-file">
+          <div id="mb-dropzone" class="dropzone">
+            <input type="file" id="mb-file-input" accept=".xlsx,.xls,.csv,.txt" class="hidden" />
+            <strong>📁 Excel ya CSV file yahan drop karein, ya click karke select karein</strong>
+            <span id="mb-file-name">Supported: .xlsx, .xls, .csv (Hindi aur English dono names supported)</span>
+          </div>
+        </div>
+
+        <div id="mb-pane-paste" class="hidden">
+          <div class="field" style="margin-bottom:8px;">
+            <label for="mb-paste-text" id="mb-paste-label">Excel/Google Sheets se copy karke yahan paste karein:</label>
+            <textarea id="mb-paste-text" class="textarea" style="min-height:130px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;" placeholder=""></textarea>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;color:var(--text-subtle);">Header ke saath ya seedha sirf naamon ki list bhi paste kar sakte hain.</span>
+            <button type="button" class="btn btn-primary btn-sm" id="mb-parse-paste">Preview Data</button>
+          </div>
+        </div>
+
+        <div id="mb-options-centers" class="bulk-options hidden">
+          <label class="check-label" style="font-size:12.5px;">
+            <input type="checkbox" id="mb-remove-placeholders" />
+            <span>Purane placeholder names (<code>Center 01–16</code>, <code>Sub-Center 01</code>, <code>Satsang Point 01–09</code>) delete karein agar upload list mein nahi hain</span>
+          </label>
+          <span id="mb-placeholder-note" style="font-size:11.5px;color:var(--danger);font-weight:600;"></span>
+        </div>
+
+        <div id="mb-options-sewadars" class="bulk-options hidden">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="mb-dup-mode" style="font-weight:700;color:var(--text);">Agar naam pehle se database mein ho:</label>
+            <select id="mb-dup-mode" class="select" style="width:auto;padding:5px 9px;font-size:12.5px;">
+              <option value="skip">Skip karein (Safe — purana data untouched rahega)</option>
+              <option value="update">Update karein (Excel se naye details/dates update honge)</option>
+            </select>
+          </div>
+          <span style="font-size:11.5px;color:var(--text-subtle);">Dates: DD-MM-YYYY, DD/MM/YYYY ya YYYY-MM-DD sab supported.</span>
+        </div>
+
+        <div id="mb-preview-section" class="hidden" style="margin-top:16px;">
+          <div id="mb-stats" class="summary-strip" style="margin-bottom:8px;"></div>
+          <div id="mb-error-note" class="alert-box hidden" style="margin-bottom:8px;"></div>
+          <div class="bulk-preview-wrap">
+            <table>
+              <thead id="mb-preview-head"></thead>
+              <tbody id="mb-preview-body"></tbody>
+            </table>
+          </div>
+          <div id="mb-more-note" style="font-size:11.5px;color:var(--text-subtle);margin-top:6px;"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="mb-reset-btn">Clear / Reset</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="mb-progress" style="font-size:12.5px;font-weight:600;color:var(--primary);"></span>
+          <button type="button" class="btn btn-outline" data-close="modal-bulk">Cancel</button>
+          <button type="button" class="btn btn-primary" id="mb-import-btn" disabled>Upload to Supabase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= TOAST CONTAINER ================= -->
   <div id="toast-container"></div>
 
@@ -1599,7 +1777,8 @@
       alertById: new Map(), // sewadar_id -> alert row
       centerTypeFilter: 'all',
       recStatusFilter: 'all',
-      originalSlot: null
+      originalSlot: null,
+      bulk: { target: null, mode: 'file', rawRows: [], parsed: [], errors: [] }
     };
 
     // ========= HELPERS =========
@@ -2746,6 +2925,634 @@
       }
     }
 
+    // ========= BULK IMPORT (EXCEL / CSV / PASTE) =========
+    const PLACEHOLDER_CENTER_RE = /^(Center (0[1-9]|1[0-6])|Sub-Center 01|Satsang Point 0[1-9])$/;
+
+    function normalizeHeader(h) {
+      return String(h ?? '')
+        .replace(/^\uFEFF/, '')
+        .trim()
+        .toLowerCase()
+        .replace(/[_-]+/g, ' ')
+        .replace(/\s+/g, ' ');
+    }
+
+    function parseBoolVal(val, defaultVal = false) {
+      if (val === undefined || val === null || String(val).trim() === '') return defaultVal;
+      const s = String(val).trim().toLowerCase();
+      if (['yes', 'y', 'true', '1', 'on', 'haan', 'ha', 'han', 'हाँ', 'हा', 'active', 'ok', 'x', '✓', '✔'].includes(s)) return true;
+      if (['no', 'n', 'false', '0', 'off', 'nahi', 'na', 'नहीं', 'inactive', '-'].includes(s)) return false;
+      return defaultVal;
+    }
+
+    function normalizeCenterType(val) {
+      const s = String(val ?? '').trim().toLowerCase();
+      if (!s) return 'Center';
+      if (s.includes('sub') || s.includes('उप')) return 'Sub-Center';
+      if (s.includes('point') || s.includes('पॉइंट') || s.includes('पाइंट') || s.includes('pt')) return 'Satsang Point';
+      return 'Center';
+    }
+
+    function parseTimeText(val, fallback) {
+      if (val === undefined || val === null || String(val).trim() === '') return fallback;
+      if (typeof val === 'number' && val >= 0 && val < 1) {
+        const totalMins = Math.round(val * 24 * 60);
+        const h24 = Math.floor(totalMins / 60) % 24;
+        const mins = totalMins % 60;
+        const ampm = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 || 12;
+        return `${String(h12).padStart(2, '0')}:${String(mins).padStart(2, '0')} ${ampm}`;
+      }
+      return String(val).trim();
+    }
+
+    function normalizePhone(val) {
+      if (val === undefined || val === null || val === '') return '';
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        return String(Math.round(val));
+      }
+      return String(val).trim().replace(/\.0+$/, '');
+    }
+
+    function isValidYMD(y, m, d) {
+      if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
+    }
+
+    function toISOIfValid(y, m, d) {
+      if (!isValidYMD(y, m, d)) return null;
+      return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function parseFlexibleDate(val) {
+      if (val === undefined || val === null) return { value: null, invalid: false };
+      if (typeof val === 'number' && Number.isFinite(val) && val > 1000 && val < 80000) {
+        if (window.XLSX && window.XLSX.SSF && window.XLSX.SSF.parse_date_code) {
+          const code = window.XLSX.SSF.parse_date_code(val);
+          if (code) {
+            const iso = toISOIfValid(code.y, code.m, code.d);
+            return { value: iso, invalid: !iso };
+          }
+        }
+        const utc = new Date(Date.UTC(1899, 11, 30) + Math.round(val) * 86400000);
+        const iso = toISOIfValid(utc.getUTCFullYear(), utc.getUTCMonth() + 1, utc.getUTCDate());
+        return { value: iso, invalid: !iso };
+      }
+      const s = String(val).trim();
+      if (!s || s === '-' || s === '—' || s.toLowerCase() === 'na' || s.toLowerCase() === 'n/a') {
+        return { value: null, invalid: false };
+      }
+      if (/^\d{5}(\.\d+)?$/.test(s)) {
+        return parseFlexibleDate(Number(s));
+      }
+      let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+      if (m) {
+        const iso = toISOIfValid(Number(m[1]), Number(m[2]), Number(m[3]));
+        return { value: iso, invalid: !iso };
+      }
+      m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/);
+      if (m) {
+        let yr = Number(m[3]);
+        if (yr < 100) yr += 2000;
+        const iso = toISOIfValid(yr, Number(m[2]), Number(m[1]));
+        return { value: iso, invalid: !iso };
+      }
+      const months = {
+        jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+        may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8,
+        sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12
+      };
+      m = s.match(/^(\d{1,2})[\s\-/]+([a-zA-Z]+)[\s\-/,]+(\d{2,4})$/);
+      if (m && months[m[2].toLowerCase()]) {
+        let yr = Number(m[3]);
+        if (yr < 100) yr += 2000;
+        const iso = toISOIfValid(yr, months[m[2].toLowerCase()], Number(m[1]));
+        return { value: iso, invalid: !iso };
+      }
+      return { value: null, invalid: true };
+    }
+
+    function normalizeRecordedRole(val) {
+      const s = String(val ?? '').trim().toLowerCase();
+      if (!s) return '';
+      if (s.includes('karta') || s.includes('कर्ता')) return 'Karta';
+      if (s.includes('reader') || s.includes('रीडर')) return 'Reader';
+      if (s.includes('pathi') || s.includes('पाठी') || s.includes('पाठ')) return 'Pathi';
+      return '';
+    }
+
+    function normalizeRecStatus(val, hasLastRec, hasValidTill) {
+      const s = String(val ?? '').trim().toLowerCase();
+      if (s) {
+        if (s.includes('re-rec') || s.includes('rerec') || s.includes('re rec') || s.includes('reject') || s.includes('fail') || s.includes('repeat') || s.includes('dubara')) return 'Re-recording Needed';
+        if (s.includes('pending') || s.includes('wait') || s.includes('sent') || s.includes('baki')) return 'Pending Result';
+        if (s.includes('approv') || s.includes('valid') || s.includes('pass') || s.includes('done') || s.includes('ok')) return 'Approved';
+        if (s.includes('not')) return 'Not Recorded';
+      }
+      if (hasValidTill) return 'Approved';
+      if (hasLastRec) return 'Pending Result';
+      return 'Not Recorded';
+    }
+
+    function parseDelimitedText(text, forceDelimiter = null) {
+      const clean = String(text ?? '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      const nonEmptyLines = clean.split('\n').filter(l => l.trim().length > 0);
+      if (nonEmptyLines.length === 0) return [];
+      const first = nonEmptyLines[0];
+      let delim = forceDelimiter;
+      if (!delim) {
+        const tabs = (first.match(/\t/g) || []).length;
+        const commas = (first.match(/,/g) || []).length;
+        const semis = (first.match(/;/g) || []).length;
+        if (tabs > 0 && tabs >= commas) delim = '\t';
+        else if (commas > 0) delim = ',';
+        else if (semis > 0) delim = ';';
+        else delim = '\t';
+      }
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const nxt = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && nxt === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"' && cell.trim() === '') inQuotes = true;
+          else if (ch === delim) { row.push(cell); cell = ''; }
+          else if (ch === '\n') {
+            row.push(cell);
+            if (row.some(c => String(c).trim() !== '')) rows.push(row);
+            row = []; cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      row.push(cell);
+      if (row.some(c => String(c).trim() !== '')) rows.push(row);
+      return rows;
+    }
+
+    const CENTER_HEADER_MAP = {
+      name: ['name', 'center name', 'centre name', 'location', 'location name', 'center', 'centre', 'satsang ghar', 'point name', 'naam', 'नाम', 'केंद्र', 'स्थान'],
+      center_type: ['type', 'center type', 'centre type', 'category', 'kind', 'प्रकार'],
+      has_wednesday: ['has wednesday', 'wednesday', 'wed', 'wednesday satsang', 'budhwar', 'बुधवार'],
+      sunday_time: ['sunday time', 'sun time', 'sunday', 'timing', 'time'],
+      wednesday_time: ['wednesday time', 'wed time'],
+      is_active: ['is active', 'active', 'status']
+    };
+
+    const SEWADAR_HEADER_MAP = {
+      name: ['name', 'sewadar name', 'sewadar', 'full name', 'naam', 'नाम', 'सेवादार'],
+      phone: ['phone', 'mobile', 'mobile no', 'mobile number', 'contact', 'phone number', 'mob', 'mo', 'मोबाइल', 'फ़ोन'],
+      home_center: ['home center', 'home centre', 'center', 'centre', 'satsang ghar', 'location', 'city', 'केंद्र'],
+      roles: ['role', 'roles', 'sewa role', 'sewa roles', 'sewa', 'duty', 'duties', 'भूमिका'],
+      is_karta: ['karta', 'is karta', 'satsang karta', 'कर्ता'],
+      is_reader: ['reader', 'is reader', 'रीडर'],
+      is_pathi: ['pathi', 'is pathi', 'path', 'पाठ', 'पाठी'],
+      is_active: ['is active', 'active'],
+      recorded_role: ['recorded role', 'rec role', 'approval role'],
+      recording_status: ['recording status', 'rec status', 'approval status', 'result status', 'result', 'status'],
+      last_recording_date: ['last recording date', 'last recording', 'recording date', 'rec date', 'recorded date'],
+      approval_date: ['approval date', 'approved date', 'result date'],
+      approval_valid_till: ['approval valid till', 'valid till', 'valid till date', 'valid date', 'valid upto', 'valid up to', 'validity', 'expiry', 'expiry date'],
+      recording_notes: ['recording notes', 'notes', 'remarks', 'remark', 'note']
+    };
+
+    function mapHeaderIndices(headerRow, aliasMap) {
+      const idx = {};
+      const normHeaders = headerRow.map(normalizeHeader);
+      for (const [field, aliases] of Object.entries(aliasMap)) {
+        const found = normHeaders.findIndex(h => aliases.includes(h));
+        if (found !== -1) idx[field] = found;
+      }
+      return idx;
+    }
+
+    function looksLikeHeader(row, aliasMap) {
+      const norm = row.map(normalizeHeader);
+      const allAliases = Object.values(aliasMap).flat();
+      let hits = 0;
+      for (const h of norm) {
+        if (h && allAliases.includes(h)) hits++;
+      }
+      return hits >= 1;
+    }
+
+    function buildParsedCenters(rawRows) {
+      const errors = [];
+      if (!rawRows || rawRows.length === 0) return { parsed: [], errors: ['Koi data rows nahi mili.'] };
+
+      let startIdx = 0;
+      let colMap = null;
+      if (looksLikeHeader(rawRows[0], CENTER_HEADER_MAP)) {
+        colMap = mapHeaderIndices(rawRows[0], CENTER_HEADER_MAP);
+        startIdx = 1;
+      }
+      const existingByName = new Map(state.centers.map(c => [c.name.trim().toLowerCase(), c]));
+      const dedup = new Map();
+
+      for (let r = startIdx; r < rawRows.length; r++) {
+        const row = rawRows[r];
+        if (!row || !row.some(c => String(c ?? '').trim() !== '')) continue;
+
+        let name, center_type, has_wednesday, sunday_time, wednesday_time, is_active;
+        if (colMap && colMap.name !== undefined) {
+          name = String(row[colMap.name] ?? '').trim();
+          center_type = colMap.center_type !== undefined ? normalizeCenterType(row[colMap.center_type]) : 'Center';
+          has_wednesday = colMap.has_wednesday !== undefined ? parseBoolVal(row[colMap.has_wednesday], false) : false;
+          sunday_time = colMap.sunday_time !== undefined ? parseTimeText(row[colMap.sunday_time], '09:30 AM') : '09:30 AM';
+          wednesday_time = colMap.wednesday_time !== undefined ? parseTimeText(row[colMap.wednesday_time], '09:00 AM') : '09:00 AM';
+          is_active = colMap.is_active !== undefined ? parseBoolVal(row[colMap.is_active], true) : true;
+        } else {
+          name = String(row[0] ?? '').trim();
+          center_type = row[1] !== undefined ? normalizeCenterType(row[1]) : 'Center';
+          has_wednesday = row[2] !== undefined ? parseBoolVal(row[2], false) : false;
+          sunday_time = row[3] !== undefined ? parseTimeText(row[3], '09:30 AM') : '09:30 AM';
+          wednesday_time = row[4] !== undefined ? parseTimeText(row[4], '09:00 AM') : '09:00 AM';
+          is_active = true;
+        }
+
+        if (!name) {
+          errors.push(`Row ${r + 1}: Center naam khaali hai (skip kiya gaya).`);
+          continue;
+        }
+        const key = name.toLowerCase();
+        const exists = existingByName.get(key);
+        dedup.set(key, {
+          payload: { name, center_type, has_wednesday, sunday_time, wednesday_time, is_active },
+          action: exists ? 'UPDATE' : 'NEW'
+        });
+      }
+      return { parsed: Array.from(dedup.values()), errors };
+    }
+
+    function buildParsedSewadars(rawRows) {
+      const errors = [];
+      if (!rawRows || rawRows.length === 0) return { parsed: [], errors: ['Koi data rows nahi mili.'] };
+
+      let startIdx = 0;
+      let colMap = null;
+      if (looksLikeHeader(rawRows[0], SEWADAR_HEADER_MAP)) {
+        colMap = mapHeaderIndices(rawRows[0], SEWADAR_HEADER_MAP);
+        startIdx = 1;
+      }
+      const existingByName = new Map(state.sewadars.map(s => [s.name.trim().toLowerCase(), s]));
+      const dedup = new Map();
+
+      for (let r = startIdx; r < rawRows.length; r++) {
+        const row = rawRows[r];
+        if (!row || !row.some(c => String(c ?? '').trim() !== '')) continue;
+
+        const getCol = (field) => (colMap && colMap[field] !== undefined) ? row[colMap[field]] : undefined;
+        let name, phone, home_center, is_karta = false, is_reader = false, is_pathi = false, is_active = true;
+        let recorded_role = '', lastRecRaw, appDateRaw, validTillRaw, statusRaw, recording_notes = '';
+
+        if (colMap && colMap.name !== undefined) {
+          name = String(getCol('name') ?? '').trim();
+          phone = normalizePhone(getCol('phone'));
+          home_center = String(getCol('home_center') ?? '').trim();
+
+          const rolesStr = String(getCol('roles') ?? '').toLowerCase();
+          if (rolesStr) {
+            if (rolesStr.includes('karta') || rolesStr.includes('कर्ता')) is_karta = true;
+            if (rolesStr.includes('reader') || rolesStr.includes('रीडर')) is_reader = true;
+            if (rolesStr.includes('pathi') || rolesStr.includes('पाठी') || rolesStr.includes('पाठ')) is_pathi = true;
+          }
+          if (colMap.is_karta !== undefined) is_karta = is_karta || parseBoolVal(getCol('is_karta'), false);
+          if (colMap.is_reader !== undefined) is_reader = is_reader || parseBoolVal(getCol('is_reader'), false);
+          if (colMap.is_pathi !== undefined) is_pathi = is_pathi || parseBoolVal(getCol('is_pathi'), false);
+
+          is_active = colMap.is_active !== undefined ? parseBoolVal(getCol('is_active'), true) : true;
+          recorded_role = normalizeRecordedRole(getCol('recorded_role'));
+          lastRecRaw = getCol('last_recording_date');
+          appDateRaw = getCol('approval_date');
+          validTillRaw = getCol('approval_valid_till');
+          statusRaw = getCol('recording_status');
+          if (statusRaw !== undefined && colMap.is_active === undefined) {
+            const st = String(statusRaw).trim().toLowerCase();
+            if (st === 'active' || st === 'inactive') {
+              is_active = st === 'active';
+              statusRaw = '';
+            }
+          }
+          recording_notes = String(getCol('recording_notes') ?? '').trim();
+        } else {
+          name = String(row[0] ?? '').trim();
+          phone = normalizePhone(row[1]);
+          home_center = String(row[2] ?? '').trim();
+          const rolesStr = String(row[3] ?? '').toLowerCase();
+          if (rolesStr.includes('karta') || rolesStr.includes('कर्ता')) is_karta = true;
+          if (rolesStr.includes('reader') || rolesStr.includes('रीडर')) is_reader = true;
+          if (rolesStr.includes('pathi') || rolesStr.includes('पाठी') || rolesStr.includes('पाठ')) is_pathi = true;
+        }
+
+        if (!name) {
+          errors.push(`Row ${r + 1}: Sewadar naam khaali hai (skip kiya gaya).`);
+          continue;
+        }
+
+        const lastRec = parseFlexibleDate(lastRecRaw);
+        const appDate = parseFlexibleDate(appDateRaw);
+        const validTill = parseFlexibleDate(validTillRaw);
+        if (lastRec.invalid) errors.push(`Row ${r + 1} (${name}): Last Recording Date samajh nahi aayi ("${String(lastRecRaw).trim()}") — blank rakhi gayi.`);
+        if (appDate.invalid) errors.push(`Row ${r + 1} (${name}): Approval Date samajh nahi aayi ("${String(appDateRaw).trim()}") — blank rakhi gayi.`);
+        if (validTill.invalid) errors.push(`Row ${r + 1} (${name}): Valid Till Date samajh nahi aayi ("${String(validTillRaw).trim()}") — blank rakhi gayi.`);
+
+        const recording_status = normalizeRecStatus(statusRaw, !!lastRec.value, !!validTill.value);
+        if (!recorded_role && (lastRec.value || validTill.value)) {
+          recorded_role = is_karta ? 'Karta' : is_reader ? 'Reader' : is_pathi ? 'Pathi' : '';
+        }
+
+        const key = name.toLowerCase();
+        const exists = existingByName.get(key);
+        dedup.set(key, {
+          existingId: exists ? exists.id : null,
+          payload: {
+            name, phone, home_center,
+            is_karta, is_reader, is_pathi, is_active,
+            recorded_role,
+            recording_status,
+            last_recording_date: lastRec.value,
+            approval_date: appDate.value,
+            approval_valid_till: validTill.value,
+            recording_notes
+          }
+        });
+      }
+      return { parsed: Array.from(dedup.values()), errors };
+    }
+
+    function openBulkModal(target) {
+      state.bulk = { target, mode: 'file', rawRows: [], parsed: [], errors: [] };
+      $('mb-file-input').value = '';
+      $('mb-file-name').textContent = 'Supported: .xlsx, .xls, .csv (Hindi aur English dono names supported)';
+      $('mb-paste-text').value = '';
+      $('mb-remove-placeholders').checked = false;
+      $('mb-dup-mode').value = 'skip';
+      $('mb-progress').textContent = '';
+      $('mb-preview-section').classList.add('hidden');
+      $('mb-import-btn').disabled = true;
+
+      if (target === 'centers') {
+        $('mb-title').textContent = 'Bulk Import — Centers & Satsang Points';
+        $('mb-subtitle').textContent = 'Apne sabhi 26 Balaghat locations ek hi baar mein Excel/CSV se upload karein.';
+        $('mb-guide-cols').innerHTML = 'Columns: <strong>Name</strong>, <strong>Type</strong> (Center / Sub-Center / Satsang Point), <strong>Has Wednesday</strong> (Yes/No), <strong>Sunday Time</strong>, <strong>Wednesday Time</strong>, <strong>Active</strong>';
+        $('mb-paste-text').placeholder = 'Example:\nName\tType\tHas Wednesday\tSunday Time\tWednesday Time\nBalaghat Main\tCenter\tYes\t09:30 AM\t09:00 AM\nWaraseoni\tCenter\tYes\t09:30 AM\t09:00 AM\nKatangi\tSub-Center\tNo\t09:30 AM\t09:00 AM';
+        $('mb-options-centers').classList.remove('hidden');
+        $('mb-options-sewadars').classList.add('hidden');
+      } else {
+        $('mb-title').textContent = 'Bulk Import — Sewadars & Recordings';
+        $('mb-subtitle').textContent = 'Karta, Reader, Pathi list aur Recording Valid Till dates ek saath import karein.';
+        $('mb-guide-cols').innerHTML = 'Columns: <strong>Name</strong>, <strong>Phone</strong>, <strong>Home Center</strong>, <strong>Karta</strong> (Yes/No), <strong>Reader</strong> (Yes/No), <strong>Pathi</strong> (Yes/No) — ya ek column <strong>Roles</strong> — aur optional <strong>Recorded Role</strong>, <strong>Last Recording Date</strong>, <strong>Approval Date</strong>, <strong>Valid Till</strong>, <strong>Status</strong>, <strong>Notes</strong>';
+        $('mb-paste-text').placeholder = 'Example:\nName\tPhone\tHome Center\tRoles\tLast Recording Date\tValid Till\nश्री राजेश शर्मा\t9876543210\tBalaghat Main\tKarta, Reader\t15-01-2026\t15-01-2027';
+        $('mb-options-centers').classList.add('hidden');
+        $('mb-options-sewadars').classList.remove('hidden');
+      }
+
+      setBulkMode('file');
+      openModal('modal-bulk');
+    }
+
+    function setBulkMode(mode) {
+      state.bulk.mode = mode;
+      document.querySelectorAll('.seg-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.mbmode === mode);
+      });
+      $('mb-pane-file').classList.toggle('hidden', mode !== 'file');
+      $('mb-pane-paste').classList.toggle('hidden', mode !== 'paste');
+    }
+
+    function downloadTemplateFile(format) {
+      const target = state.bulk.target;
+      let filename, headers, rows;
+      if (target === 'centers') {
+        filename = `balaghat-centers-template.${format}`;
+        headers = ['Name', 'Type', 'Has Wednesday', 'Sunday Time', 'Wednesday Time', 'Active'];
+        rows = [
+          ['Balaghat Main Center', 'Center', 'Yes', '09:30 AM', '09:00 AM', 'Yes'],
+          ['Sample Sub-Center', 'Sub-Center', 'No', '09:30 AM', '09:00 AM', 'Yes'],
+          ['Sample Satsang Point', 'Satsang Point', 'No', '09:30 AM', '09:00 AM', 'Yes']
+        ];
+      } else {
+        filename = `balaghat-sewadars-template.${format}`;
+        headers = ['Name', 'Phone', 'Home Center', 'Karta', 'Reader', 'Pathi', 'Recorded Role', 'Last Recording Date', 'Approval Date', 'Valid Till', 'Recording Status', 'Notes'];
+        rows = [
+          ['श्री उदाहरण शर्मा', '9876543210', 'Balaghat Main Center', 'Yes', 'Yes', 'No', 'Karta', '15-01-2026', '01-02-2026', '31-01-2027', 'Approved', 'Sample row — ise delete kar dein'],
+          ['श्रीमती उदाहरण वर्मा', '9876501234', 'Balaghat Main Center', 'No', 'Yes', 'Yes', 'Reader', '10-12-2026', '', '', 'Pending Result', 'Result awaiting']
+        ];
+      }
+
+      if (format === 'xlsx' && window.XLSX) {
+        const ws = window.XLSX.utils.aoa_to_sheet([headers, ...rows]);
+        ws['!cols'] = headers.map(h => ({ wch: Math.max(14, h.length + 4) }));
+        const wb = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(wb, ws, target === 'centers' ? 'Centers' : 'Sewadars');
+        window.XLSX.writeFile(wb, filename);
+        toast('Excel template download ho gaya!', 'success');
+      } else {
+        downloadCSV(filename.replace(/\.xlsx$/, '.csv'), headers, rows);
+        toast('CSV template download ho gaya! (Excel mein seedha khulega)', 'success');
+      }
+    }
+
+    async function handleBulkFileSelected(file) {
+      if (!file) return;
+      $('mb-file-name').textContent = `Selected: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+      const ext = file.name.split('.').pop().toLowerCase();
+      try {
+        let rawRows = [];
+        if (ext === 'csv' || ext === 'txt') {
+          const text = await file.text();
+          rawRows = parseDelimitedText(text);
+        } else if (window.XLSX) {
+          const buf = await file.arrayBuffer();
+          const wb = window.XLSX.read(buf, { type: 'array', cellDates: false });
+          const firstSheet = wb.SheetNames[0];
+          rawRows = window.XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { header: 1, defval: '', raw: true });
+        } else {
+          toast('Excel reader load nahi hua. File ko CSV (.csv) save karke upload karein ya paste karein.', 'error');
+          return;
+        }
+        processBulkRawRows(rawRows);
+      } catch (err) {
+        toast('File read error: ' + err.message, 'error');
+      }
+    }
+
+    function processBulkRawRows(rawRows) {
+      state.bulk.rawRows = rawRows;
+      const res = state.bulk.target === 'centers'
+        ? buildParsedCenters(rawRows)
+        : buildParsedSewadars(rawRows);
+      state.bulk.parsed = res.parsed;
+      state.bulk.errors = res.errors;
+      renderBulkPreview();
+    }
+
+    function renderBulkPreview() {
+      const target = state.bulk.target;
+      const items = state.bulk.parsed;
+      const errs = state.bulk.errors;
+
+      $('mb-preview-section').classList.remove('hidden');
+
+      if (errs.length > 0) {
+        $('mb-error-note').classList.remove('hidden');
+        $('mb-error-note').innerHTML = errs.slice(0, 6).map(e => `• ${esc(e)}`).join('<br>') +
+          (errs.length > 6 ? `<br>...aur ${errs.length - 6} warnings.` : '');
+      } else {
+        $('mb-error-note').classList.add('hidden');
+      }
+
+      if (target === 'centers') {
+        const newCount = items.filter(x => x.action === 'NEW').length;
+        const updCount = items.filter(x => x.action === 'UPDATE').length;
+        const uploadedKeys = new Set(items.map(x => x.payload.name.toLowerCase()));
+        const toRemovePlaceholders = state.centers.filter(c =>
+          PLACEHOLDER_CENTER_RE.test(c.name) && !uploadedKeys.has(c.name.toLowerCase())
+        );
+
+        $('mb-placeholder-note').textContent = $('mb-remove-placeholders').checked && toRemovePlaceholders.length > 0
+          ? `(${toRemovePlaceholders.length} placeholders hatenge)`
+          : (toRemovePlaceholders.length > 0 ? `(${toRemovePlaceholders.length} placeholders mile)` : '');
+
+        $('mb-stats').innerHTML = `
+          <div class="mini-stat"><strong>${items.length}</strong> Ready Rows</div>
+          <div class="mini-stat" style="color:var(--success);"><strong>${newCount}</strong> New</div>
+          <div class="mini-stat" style="color:var(--info);"><strong>${updCount}</strong> Update</div>
+        `;
+        $('mb-preview-head').innerHTML = '<tr><th>Action</th><th>Name</th><th>Type</th><th>Wednesday</th><th>Sun / Wed Time</th><th>Active</th></tr>';
+        $('mb-preview-body').innerHTML = items.length === 0
+          ? '<tr><td colspan="6" style="text-align:center;color:var(--text-subtle);padding:16px;">Koi valid center row nahi mili.</td></tr>'
+          : items.slice(0, 100).map(item => {
+              const p = item.payload;
+              return `<tr>
+                <td><span class="badge ${item.action === 'NEW' ? 'badge-success' : 'badge-info'}">${item.action}</span></td>
+                <td><strong>${esc(p.name)}</strong></td>
+                <td>${esc(p.center_type)}</td>
+                <td>${p.has_wednesday ? '<span class="badge badge-info">ON</span>' : 'OFF'}</td>
+                <td>${esc(p.sunday_time)} / ${esc(p.wednesday_time)}</td>
+                <td>${p.is_active ? 'Yes' : 'No'}</td>
+              </tr>`;
+            }).join('');
+        $('mb-more-note').textContent = items.length > 100 ? `Preview mein pehle 100 rows dikh rahe hain. Upload sabhi ${items.length} rows par hoga.` : '';
+        $('mb-import-btn').disabled = items.length === 0;
+        $('mb-import-btn').textContent = items.length > 0 ? `Upload ${items.length} Centers` : 'Upload to Supabase';
+      } else {
+        const dupMode = $('mb-dup-mode').value;
+        let newCount = 0, updCount = 0, skipCount = 0;
+        items.forEach(item => {
+          if (!item.existingId) newCount++;
+          else if (dupMode === 'update') updCount++;
+          else skipCount++;
+        });
+        $('mb-stats').innerHTML = `
+          <div class="mini-stat"><strong>${items.length}</strong> Unique Rows</div>
+          <div class="mini-stat" style="color:var(--success);"><strong>${newCount}</strong> New</div>
+          <div class="mini-stat" style="color:var(--info);"><strong>${updCount}</strong> Update</div>
+          <div class="mini-stat" style="color:var(--text-subtle);"><strong>${skipCount}</strong> Skip</div>
+        `;
+        $('mb-preview-head').innerHTML = '<tr><th>Action</th><th>Name</th><th>Phone</th><th>Home Center</th><th>Roles</th><th>Last Rec / Valid Till</th></tr>';
+        $('mb-preview-body').innerHTML = items.length === 0
+          ? '<tr><td colspan="6" style="text-align:center;color:var(--text-subtle);padding:16px;">Koi valid sewadar row nahi mili.</td></tr>'
+          : items.slice(0, 100).map(item => {
+              const p = item.payload;
+              const action = !item.existingId ? 'NEW' : (dupMode === 'update' ? 'UPDATE' : 'SKIP');
+              const bCls = action === 'NEW' ? 'badge-success' : action === 'UPDATE' ? 'badge-info' : 'badge-neutral';
+              const roles = [p.is_karta && 'Karta', p.is_reader && 'Reader', p.is_pathi && 'Pathi'].filter(Boolean).join(', ') || '—';
+              return `<tr>
+                <td><span class="badge ${bCls}">${action}</span></td>
+                <td><strong>${esc(p.name)}</strong></td>
+                <td>${esc(p.phone || '—')}</td>
+                <td>${esc(p.home_center || '—')}</td>
+                <td>${esc(roles)}</td>
+                <td>${esc(p.last_recording_date ? fmtDate(p.last_recording_date, true) : '—')} / ${esc(p.approval_valid_till ? fmtDate(p.approval_valid_till, true) : '—')}</td>
+              </tr>`;
+            }).join('');
+        const actionable = newCount + updCount;
+        $('mb-more-note').textContent = items.length > 100 ? `Preview mein pehle 100 rows dikh rahe hain. Upload sabhi ${actionable} actionable rows par hoga.` : '';
+        $('mb-import-btn').disabled = actionable === 0;
+        $('mb-import-btn').textContent = actionable > 0 ? `Upload ${actionable} Sewadars` : 'No New/Update Rows';
+      }
+    }
+
+    async function executeBulkImport() {
+      const target = state.bulk.target;
+      const items = state.bulk.parsed;
+      if (items.length === 0) return;
+
+      let removeIds = [];
+      if (target === 'centers' && $('mb-remove-placeholders').checked) {
+        const uploadedKeys = new Set(items.map(x => x.payload.name.toLowerCase()));
+        removeIds = state.centers
+          .filter(c => PLACEHOLDER_CENTER_RE.test(c.name) && !uploadedKeys.has(c.name.toLowerCase()))
+          .map(c => c.id);
+        if (removeIds.length > 0 && !confirm(`${removeIds.length} purane placeholder centers (aur unke agar koi roster records hain) delete ho jayenge. Continue karein?`)) {
+          return;
+        }
+      }
+
+      const btn = $('mb-import-btn');
+      btn.disabled = true;
+      setLoading(true);
+      $('mb-progress').textContent = 'Uploading...';
+
+      try {
+        if (target === 'centers') {
+          const payloads = items.map(x => x.payload);
+          const { error } = await sb.from('centers').upsert(payloads, { onConflict: 'name' });
+          if (error) throw error;
+
+          if (removeIds.length > 0) {
+            const delRes = await sb.from('centers').delete().in('id', removeIds);
+            if (delRes.error) throw delRes.error;
+          }
+
+          closeModal('modal-bulk');
+          await loadAllData();
+          toast(`${payloads.length} centers save ho gaye` + (removeIds.length ? ` (${removeIds.length} placeholders hataye gaye)` : '') + '!', 'success');
+        } else {
+          const dupMode = $('mb-dup-mode').value;
+          const toInsert = items.filter(x => !x.existingId).map(x => x.payload);
+          const toUpdate = dupMode === 'update' ? items.filter(x => x.existingId) : [];
+
+          const chunkSize = 100;
+          for (let i = 0; i < toInsert.length; i += chunkSize) {
+            $('mb-progress').textContent = `Adding ${Math.min(i + chunkSize, toInsert.length)} / ${toInsert.length}...`;
+            const chunk = toInsert.slice(i, i + chunkSize);
+            const { error } = await sb.from('sewadars').insert(chunk);
+            if (error) throw error;
+          }
+
+          const updBatch = 10;
+          for (let i = 0; i < toUpdate.length; i += updBatch) {
+            $('mb-progress').textContent = `Updating ${Math.min(i + updBatch, toUpdate.length)} / ${toUpdate.length}...`;
+            const slice = toUpdate.slice(i, i + updBatch);
+            const results = await Promise.all(
+              slice.map(x => sb.from('sewadars').update(x.payload).eq('id', x.existingId))
+            );
+            const bad = results.find(r => r.error);
+            if (bad) throw bad.error;
+          }
+
+          closeModal('modal-bulk');
+          await loadAllData();
+          toast(`Import done: ${toInsert.length} new, ${toUpdate.length} updated!`, 'success');
+        }
+      } catch (err) {
+        console.error(err);
+        toast('Import error: ' + (err.message || err), 'error');
+        btn.disabled = false;
+      } finally {
+        $('mb-progress').textContent = '';
+        setLoading(false);
+      }
+    }
+
     // ========= EVENT WIRING =========
     document.addEventListener('DOMContentLoaded', async () => {
       updateClock();
@@ -2967,6 +3774,40 @@
           ['Name', 'Phone', 'Home Center', 'Karta', 'Reader', 'Pathi', 'Recorded Role', 'Last Recording', 'Approval Date', 'Valid Till', '1M Reminder Date', 'Status', 'Days Left'],
           rows);
       });
+
+      // Bulk import controls
+      $('btn-bulk-centers').addEventListener('click', () => openBulkModal('centers'));
+      $('btn-bulk-sewadars').addEventListener('click', () => openBulkModal('sewadars'));
+      document.querySelectorAll('.seg-tab').forEach(b => {
+        b.addEventListener('click', () => setBulkMode(b.dataset.mbmode));
+      });
+      $('mb-dl-xlsx').addEventListener('click', () => downloadTemplateFile('xlsx'));
+      $('mb-dl-csv').addEventListener('click', () => downloadTemplateFile('csv'));
+      $('mb-dropzone').addEventListener('click', () => $('mb-file-input').click());
+      $('mb-file-input').addEventListener('change', (e) => handleBulkFileSelected(e.target.files[0]));
+      $('mb-dropzone').addEventListener('dragover', (e) => {
+        e.preventDefault();
+        $('mb-dropzone').classList.add('dragover');
+      });
+      $('mb-dropzone').addEventListener('dragleave', () => $('mb-dropzone').classList.remove('dragover'));
+      $('mb-dropzone').addEventListener('drop', (e) => {
+        e.preventDefault();
+        $('mb-dropzone').classList.remove('dragover');
+        if (e.dataTransfer?.files?.[0]) handleBulkFileSelected(e.dataTransfer.files[0]);
+      });
+      $('mb-parse-paste').addEventListener('click', () => {
+        const text = $('mb-paste-text').value;
+        if (!text.trim()) { toast('Pehle text paste karein.', 'warning'); return; }
+        processBulkRawRows(parseDelimitedText(text));
+      });
+      $('mb-remove-placeholders').addEventListener('change', () => {
+        if (state.bulk.parsed.length > 0) renderBulkPreview();
+      });
+      $('mb-dup-mode').addEventListener('change', () => {
+        if (state.bulk.parsed.length > 0) renderBulkPreview();
+      });
+      $('mb-reset-btn').addEventListener('click', () => openBulkModal(state.bulk.target));
+      $('mb-import-btn').addEventListener('click', executeBulkImport);
 
       // Leaves & substitutions controls
       $('btn-add-leave').addEventListener('click', () => {
