@@ -445,6 +445,52 @@
       .dash-grid { grid-template-columns: 1fr; }
       table { min-width: 0; }
     }
+
+    /* ---------- V3: BOLD LOCATION, SATSANG GHAR CARDS, MULTI-SELECT, AM/PM, LANG ---------- */
+    .loc-highlight {
+      font-weight: 800; font-size: 13.5px; color: var(--primary);
+      background: linear-gradient(90deg, var(--primary-soft), #fff8ee);
+      border-left: 3.5px solid var(--primary); padding: 2px 8px; border-radius: 5px;
+      display: inline-block; letter-spacing: 0.015em;
+    }
+    .loc-highlight.sm { font-size: 12px; padding: 1px 7px; border-left-width: 3px; }
+    .sg-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 15px; }
+    .sg-head { background: linear-gradient(90deg, #fdf2f3 0%, #fcf7eb 100%); border-bottom: 2px solid var(--primary); border-left: 6px solid var(--primary); padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .sg-title-wrap { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .sg-title { font-size: 15.5px; font-weight: 800; color: var(--primary); letter-spacing: 0.025em; }
+    .sg-foot { background: var(--surface-alt); border-top: 1px solid var(--border-strong); padding: 8px 15px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .sg-count-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 11.5px; border: 1px solid var(--border-strong); background: #fff; color: var(--text); }
+    .sg-count-pill.karta { border-color: #f4cfd3; background: var(--primary-soft); color: var(--primary); }
+    .sg-count-pill.reader { border-color: var(--info-border); background: var(--info-soft); color: var(--info); }
+    .sg-count-pill.pathi { border-color: #ecd5a2; background: var(--gold-soft); color: #8b5e14; }
+    .sg-count-pill.total { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .bulk-bar { position: sticky; top: 56px; z-index: 25; background: var(--navy); color: #fff; border-radius: 10px; padding: 8px 13px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; box-shadow: var(--shadow); }
+    .bulk-bar .bulk-count { font-size: 12.5px; font-weight: 800; color: #fde68a; }
+    .bulk-bar .btn-bar { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 4px 9px; font-size: 11.5px; border-radius: 7px; font-weight: 600; cursor: pointer; }
+    .bulk-bar .btn-bar:hover { background: rgba(255,255,255,0.25); }
+    .bulk-bar .btn-bar.danger { background: #dc2626; border-color: #ef4444; }
+    .bulk-bar .btn-bar.danger:hover { background: #b91c1c; }
+    .chk-col { width: 34px; text-align: center !important; padding-left: 8px !important; padding-right: 4px !important; }
+    .row-cb { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; vertical-align: middle; }
+    tr.row-selected td { background: #fef3c7 !important; }
+    tr.row-special { background: #eef2ff; }
+    .badge-indigo { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+    .btn-indigo { background: #4338ca; color: #fff; }
+    .btn-indigo:hover:not(:disabled) { background: #3730a3; }
+    .duty-warn.ok { color: #4338ca; background: #eef2ff; border-color: #c7d2fe; }
+    .inline-info { font-size: 11.5px; color: #4338ca; font-weight: 600; margin-top: 3px; }
+    .time-picker { display: inline-flex; align-items: center; gap: 5px; width: 100%; }
+    .time-picker .select { min-width: 0; padding: 7px 6px; text-align: center; font-weight: 700; }
+    .time-picker .ampm-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; flex-shrink: 0; }
+    .time-picker .ampm-btn { border: none; background: #fff; padding: 7px 10px; font-size: 11.5px; font-weight: 800; color: var(--text-muted); cursor: pointer; }
+    .time-picker .ampm-btn.active { background: var(--primary); color: #fff; }
+    .time-picker .ampm-btn.pm.active { background: #4338ca; color: #fff; }
+    .lang-pill-group { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; background: var(--surface-alt); }
+    .lang-tag { font-size: 10px; font-weight: 800; color: var(--text-subtle); padding: 0 5px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .lang-btn, .explang-btn { border: none; background: transparent; padding: 5px 8px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+    .explang-btn.active { background: var(--navy); color: #fff; }
+    @media print { .bulk-bar, .chk-col { display: none !important; } .sg-card { break-inside: avoid; } }
   </style>
 </head>
 <body>
@@ -490,7 +536,16 @@
         </div>
         <div class="topbar-actions">
           <span id="live-clock" class="clock-pill"></span>
-          <button class="btn btn-outline btn-sm" id="btn-report-lang" title="Switch report heading language">🌐 हिंदी</button>
+          <div class="lang-pill-group" title="Portal View language (English default)">
+            <span class="lang-tag">View</span>
+            <button type="button" class="lang-btn active" data-setlang="en">EN</button>
+            <button type="button" class="lang-btn" data-setlang="hi">हिंदी</button>
+          </div>
+          <div class="lang-pill-group" title="Export language for PDF / Word / Excel">
+            <span class="lang-tag">Export</span>
+            <button type="button" class="explang-btn" data-setexplang="en">EN</button>
+            <button type="button" class="explang-btn active" data-setexplang="hi">हिंदी</button>
+          </div>
           <button class="btn btn-soft btn-sm" id="btn-report-settings">⚙ Report Format</button>
           <button class="btn btn-outline btn-sm" id="btn-refresh">↻ Refresh</button>
           <button class="btn btn-danger-outline btn-sm" id="btn-logout">Logout</button>
@@ -511,7 +566,7 @@
 
     <main class="container">
       <div id="v2-upgrade-banner" class="v2-banner hidden">
-        <span><strong>Upgrade SQL pending:</strong> Approval Letters upload, Revision History & synced Report Format ke liye Supabase SQL Editor mein <code>upgrade_v2.sql</code> ek baar Run kijiye. Baaki sab features abhi bhi chal rahe hain.</span>
+        <span><strong>Upgrade SQL pending:</strong> Approval Letters upload, Revision History & synced Report Format ke liye Supabase SQL Editor mein <code>upgrade_v3.sql</code> ek baar Run kijiye. Baaki sab features abhi bhi chal rahe hain.</span>
         <button class="btn btn-outline btn-xs" id="btn-dismiss-v2">Hide</button>
       </div>
 
@@ -526,6 +581,7 @@
             <button class="btn btn-outline btn-sm" data-export="dashboard:xlsx">⬇ Excel</button>
             <button class="btn btn-outline btn-sm" data-export="dashboard:docx">⬇ Word</button>
             <button class="btn btn-navy btn-sm" data-export="dashboard:pdf">🖨 PDF</button>
+            <button class="btn btn-indigo btn-sm" id="dash-add-special">+ Special Satsang</button>
             <button class="btn btn-gold btn-sm" id="dash-quick-cassette">Mark Next Sun Cassette</button>
             <button class="btn btn-primary btn-sm" data-goto="roster">Manage Roster →</button>
           </div>
@@ -602,6 +658,7 @@
                   <option value="all">All Days (Sun + Wed)</option>
                   <option value="Sunday">Sunday Only</option>
                   <option value="Wednesday">Wednesday Only</option>
+                  <option value="other">Other / Special Days</option>
                 </select>
                 <select id="dash-time-filter" class="select">
                   <option value="all">All Timings</option>
@@ -612,6 +669,7 @@
                   <option value="all">All Slots</option>
                   <option value="incomplete">Incomplete Only</option>
                   <option value="complete">Complete Only</option>
+                  <option value="special">Special Satsang</option>
                   <option value="cassette">Cassette Only</option>
                 </select>
               </div>
@@ -648,7 +706,8 @@
             <p>Kisi bhi month (jaise Jan 2027) ya single date ko dekhein, duties edit karein, aur <strong>Original / REVISED-1</strong> heading ke saath export karein.</p>
           </div>
           <div class="export-bar no-print">
-            <button class="btn btn-outline btn-sm" id="btn-rev-history">🕘 Revision History</button>
+            <button class="btn btn-indigo btn-sm" id="btn-add-special">+ Special Satsang</button>
+            <button class="btn btn-outline btn-sm" id="btn-rev-history">🕘 Revisions</button>
             <button class="btn btn-gold btn-sm" id="btn-issue-rev">✓ Issue / Save Revision</button>
             <button class="btn btn-outline btn-sm" id="btn-roster-exp-xlsx">⬇ Excel</button>
             <button class="btn btn-outline btn-sm" id="btn-roster-exp-docx">⬇ Word</button>
@@ -656,6 +715,7 @@
           </div>
         </div>
 
+        <div id="bulk-bar-roster" class="bulk-bar hidden"><span class="bulk-count" id="bulk-cnt-roster">0 selected</span><div class="toolbar-group"><button type="button" class="btn-bar" id="bulk-roster-cassette">Mark Cassette</button><button type="button" class="btn-bar" id="bulk-roster-export">Export Selected (Excel)</button><button type="button" class="btn-bar danger" id="bulk-roster-delete">Delete Selected</button><button type="button" class="btn-bar" data-clear-sel="roster">Clear</button></div></div>
         <div id="roster-rev-banner" class="rev-banner hidden">
           <div id="roster-rev-banner-text"></div>
           <div class="toolbar-group">
@@ -701,6 +761,7 @@
               <option value="all">All Days</option>
               <option value="Sunday">Sunday</option>
               <option value="Wednesday">Wednesday</option>
+              <option value="other">Other / Special Days</option>
             </select>
             <select id="roster-time-filter" class="select">
               <option value="all">All Timings</option>
@@ -709,8 +770,9 @@
             </select>
             <select id="roster-mode-filter" class="select">
               <option value="all">Live + Cassette</option>
-              <option value="live">Live Only</option>
-              <option value="cassette">Cassette Only</option>
+              <option value="live">Live Regular</option>
+              <option value="special">Special Satsang</option>
+              <option value="cassette">Cassette / Audio</option>
             </select>
             <select id="roster-status-filter" class="select">
               <option value="all">All Status</option>
@@ -731,8 +793,9 @@
             <table>
               <thead>
                 <tr>
-                  <th>Date & Center</th>
-                  <th>Mode</th>
+                  <th class="chk-col"><input type="checkbox" class="row-cb" id="sel-all-roster" title="Select all visible" /></th>
+                  <th>Date & Location</th>
+                  <th>Mode / Time</th>
                   <th>Karta (SK / Outer)</th>
                   <th>Reader (SV)</th>
                   <th>Pathi (P)</th>
@@ -761,6 +824,7 @@
           </div>
         </div>
 
+        <div id="bulk-bar-free" class="bulk-bar hidden"><span class="bulk-count" id="bulk-cnt-free">0 selected</span><div class="toolbar-group"><button type="button" class="btn-bar" id="bulk-free-wa">Copy Selected WhatsApp</button><button type="button" class="btn-bar" id="bulk-free-export">Export Selected (Excel)</button><button type="button" class="btn-bar" data-clear-sel="free">Clear</button></div></div>
         <div class="summary-strip" id="free-summary"></div>
 
         <div class="card">
@@ -817,9 +881,10 @@
             <table>
               <thead>
                 <tr>
+                  <th class="chk-col"><input type="checkbox" class="row-cb" id="sel-all-free" title="Select all visible" /></th>
                   <th>Sewadar</th>
-                  <th>Home Center</th>
-                  <th>Roles</th>
+                  <th>Satsang Ghar</th>
+                  <th>Designation</th>
                   <th>Duty Count</th>
                   <th>Assigned Dates / Status</th>
                   <th>Leave / Recording Alert</th>
@@ -847,6 +912,7 @@
           </div>
         </div>
 
+        <div id="bulk-bar-centers" class="bulk-bar hidden"><span class="bulk-count" id="bulk-cnt-centers">0 selected</span><div class="toolbar-group"><button type="button" class="btn-bar" id="bulk-centers-wed-on">Wed ON</button><button type="button" class="btn-bar" id="bulk-centers-wed-off">Wed OFF</button><button type="button" class="btn-bar" id="bulk-centers-active">Mark Active</button><button type="button" class="btn-bar" id="bulk-centers-inactive">Mark Inactive</button><button type="button" class="btn-bar danger" id="bulk-centers-delete">Delete Selected</button><button type="button" class="btn-bar" data-clear-sel="centers">Clear</button></div></div>
         <div class="summary-strip" id="centers-summary"></div>
 
         <div class="card">
@@ -877,8 +943,10 @@
             <table>
               <thead>
                 <tr>
+                  <th class="chk-col"><input type="checkbox" class="row-cb" id="sel-all-centers" title="Select all visible" /></th>
                   <th>#</th>
                   <th>Location Name</th>
+                  <th>Code</th>
                   <th>Type</th>
                   <th>Contact Phone</th>
                   <th>Sunday Time</th>
@@ -912,12 +980,15 @@
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
           <div class="seg-tabs" id="sew-subtabs">
-            <button class="seg-tab active" data-sewsub="directory">Sewadars Directory</button>
-            <button class="seg-tab" data-sewsub="letters">Approval Letters Register <span class="tab-count" id="nav-count-letters">0</span></button>
+            <button class="seg-tab active" data-sewsub="grouped">By Satsang Ghar</button>
+            <button class="seg-tab" data-sewsub="directory">Flat List</button>
+            <button class="seg-tab" data-sewsub="letters">Approval Letters <span class="tab-count" id="nav-count-letters">0</span></button>
           </div>
           <div class="summary-strip" id="sewadars-summary" style="margin-bottom:0;"></div>
         </div>
 
+        <div id="bulk-bar-sewadars" class="bulk-bar hidden"><span class="bulk-count" id="bulk-cnt-sewadars">0 selected</span><div class="toolbar-group"><button type="button" class="btn-bar" id="bulk-sew-active">Mark Active</button><button type="button" class="btn-bar" id="bulk-sew-inactive">Mark Inactive</button><button type="button" class="btn-bar" id="bulk-sew-export">Export Selected (Excel)</button><button type="button" class="btn-bar danger" id="bulk-sew-delete">Delete Selected</button><button type="button" class="btn-bar" data-clear-sel="sewadars">Clear</button></div></div>
+        <div id="bulk-bar-letters" class="bulk-bar hidden"><span class="bulk-count" id="bulk-cnt-letters">0 selected</span><div class="toolbar-group"><button type="button" class="btn-bar danger" id="bulk-let-delete">Delete Selected Letters</button><button type="button" class="btn-bar" data-clear-sel="letters">Clear</button></div></div>
         <div id="sew-pane-directory" class="card">
           <div class="toolbar">
             <div class="filter-chips" id="rec-status-filters">
@@ -954,14 +1025,17 @@
             <input id="sew-valid-month" class="input" type="month" title="Filter by Valid Till month" style="min-width:140px;" />
             <input id="sewadars-search" class="input" type="text" placeholder="Name, EN name, phone, Sr/Letter No..." style="min-width:210px;" />
             <button class="btn btn-outline btn-xs" id="sew-clear-filters">Clear Filters</button>
+            <label class="check-label" style="font-size:12px;"><input type="checkbox" class="row-cb" id="sel-all-sewadars" /> Select All</label>
             <span class="filter-count-pill" id="sew-count-pill">0 rows</span>
           </div>
-          <div class="table-wrap">
+          <div id="sew-pane-grouped-inner" style="padding:12px 14px;background:var(--surface-alt);"></div>
+          <div id="sew-pane-flat-wrap" class="table-wrap hidden">
             <table>
               <thead>
                 <tr>
-                  <th>Sewadar & Roles</th>
-                  <th>Home Center</th>
+                  <th class="chk-col"><input type="checkbox" class="row-cb" id="sel-all-sewadars-flat" /></th>
+                  <th>Sewadar & Designation</th>
+                  <th>Satsang Ghar</th>
                   <th>Sr / Letter Details</th>
                   <th>Last Rec / Valid Till</th>
                   <th>Status</th>
@@ -992,6 +1066,7 @@
             <table>
               <thead>
                 <tr>
+                  <th class="chk-col"><input type="checkbox" class="row-cb" id="sel-all-letters" /></th>
                   <th>Sr. No.</th>
                   <th>Letter No. & Date</th>
                   <th>Subject / Sewadars</th>
@@ -1023,6 +1098,8 @@
         </div>
 
         <div class="two-col">
+          <div>
+          <div id="bulk-bar-leaves" class="bulk-bar hidden"><span class="bulk-count" id="bulk-cnt-leaves">0 selected</span><div class="toolbar-group"><button type="button" class="btn-bar danger" id="bulk-leaves-delete">Delete Selected</button><button type="button" class="btn-bar" data-clear-sel="leaves">Clear</button></div></div>
           <div class="card">
             <div class="card-head">
               <div>
@@ -1049,12 +1126,15 @@
             </div>
             <div class="table-wrap">
               <table style="min-width:450px;">
-                <thead><tr><th>Sewadar</th><th>Dates</th><th>Status</th><th class="no-print">Action</th></tr></thead>
+                <thead><tr><th class="chk-col"><input type="checkbox" class="row-cb" id="sel-all-leaves" /></th><th>Sewadar</th><th>Dates</th><th>Status</th><th class="no-print">Del</th></tr></thead>
                 <tbody id="leaves-table-body"></tbody>
               </table>
             </div>
           </div>
 
+          </div>
+          <div>
+          <div id="bulk-bar-subs" class="bulk-bar hidden"><span class="bulk-count" id="bulk-cnt-subs">0 selected</span><div class="toolbar-group"><button type="button" class="btn-bar danger" id="bulk-subs-delete">Delete Selected</button><button type="button" class="btn-bar" data-clear-sel="subs">Clear</button></div></div>
           <div class="card">
             <div class="card-head">
               <div>
@@ -1075,10 +1155,11 @@
             </div>
             <div class="table-wrap">
               <table style="min-width:450px;">
-                <thead><tr><th>Date & Center</th><th>Role / Change</th><th>Reason</th><th class="no-print">Action</th></tr></thead>
+                <thead><tr><th class="chk-col"><input type="checkbox" class="row-cb" id="sel-all-subs" /></th><th>Date & Location</th><th>Role / Change</th><th>Reason</th><th class="no-print">Del</th></tr></thead>
                 <tbody id="subs-table-body"></tbody>
               </table>
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -1092,75 +1173,80 @@
   <datalist id="datalist-pathi"></datalist>
   <datalist id="datalist-centers"></datalist>
 
-  <!-- ================= MODAL: EDIT ROSTER SLOT ================= -->
+  <!-- ================= MODAL: EDIT ROSTER / SPECIAL SATSANG ================= -->
   <div id="modal-roster" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-head">
-        <div>
-          <h3 id="mr-title">Edit Duty</h3>
-          <div id="mr-subtitle" style="font-size:12px;color:var(--text-subtle);"></div>
-        </div>
+        <div><h3 id="mr-title">Edit Duty</h3><div id="mr-subtitle" style="font-size:12px;color:var(--text-subtle);"></div></div>
         <button class="modal-close" data-close="modal-roster">&times;</button>
       </div>
       <form id="form-roster">
         <div class="modal-body">
+          <input type="hidden" id="mr-roster-id" />
           <input type="hidden" id="mr-center-id" />
-          <input type="hidden" id="mr-date" />
           <input type="hidden" id="mr-day-type" />
-
+          <input type="hidden" id="mr-orig-slot" />
           <div class="form-grid" style="margin-bottom:10px;">
             <div class="field" style="margin-bottom:0;">
-              <label for="mr-time">Session Timing (e.g. 09:30 AM / 04:00 PM)</label>
-              <input id="mr-time" class="input" required placeholder="09:30 AM" />
+              <label for="mr-center-select">Location / Satsang Ghar *</label>
+              <select id="mr-center-select" class="select" required></select>
             </div>
-            <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end;">
-              <button type="button" class="btn btn-soft btn-sm btn-block" id="mr-show-free">View Free Sewadars on This Date</button>
+            <div class="field" style="margin-bottom:0;">
+              <label for="mr-date">Date (Any Day: Mon–Sun) *</label>
+              <input id="mr-date" class="input" type="date" required />
+              <div id="mr-day-badge" class="inline-hint"></div>
             </div>
           </div>
-
-          <div class="check-row" style="background:var(--gold-soft);border:1px solid #ecd5a2;border-radius:10px;padding:9px 12px;margin-bottom:14px;">
-            <label class="check-label" style="font-size:12.5px;">
-              <input type="checkbox" id="mr-cassette" />
-              <span>Cassette / Audio Satsang (Live duty warning off)</span>
+          <div class="form-grid" style="margin-bottom:10px;">
+            <div class="field" style="margin-bottom:0;">
+              <label>Time (AM / PM) *</label>
+              <div class="time-picker">
+                <select id="mr-hr" class="select"></select><span style="font-weight:800;">:</span><select id="mr-min" class="select"></select>
+                <div class="ampm-toggle">
+                  <button type="button" class="ampm-btn active" data-target="mr" data-ampm="AM">AM</button>
+                  <button type="button" class="ampm-btn pm" data-target="mr" data-ampm="PM">PM</button>
+                </div>
+              </div>
+              <input type="hidden" id="mr-ampm" value="AM" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="mr-session-type">Session Type</label>
+              <select id="mr-session-type" class="select">
+                <option value="Regular">Regular (PM replaces Morning)</option>
+                <option value="Special">Special Satsang (Outstation / Extra Day)</option>
+              </select>
+            </div>
+          </div>
+          <div id="mr-special-wrap" class="field hidden" style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:9px;padding:9px 11px;">
+            <label for="mr-special-label" style="color:#4338ca;">Special Satsang Label / Purpose</label>
+            <input id="mr-special-label" class="input" placeholder="e.g. Outstation Karta Visit — Evening Session" />
+            <div class="inline-info">Same outstation Karta can hold Morning (AM) &amp; Evening (PM) at different locations without conflict!</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <label class="check-label" style="font-size:12px;background:var(--gold-soft);border:1px solid #ecd5a2;padding:6px 10px;border-radius:8px;">
+              <input type="checkbox" id="mr-cassette" /> Cassette / Audio Satsang
             </label>
+            <button type="button" class="btn btn-soft btn-xs" id="mr-show-free">View Free Sewadars on This Date</button>
           </div>
-
           <div id="mr-duty-fields">
-            <div class="alert-box alert-info" style="font-size:12px;padding:8px 10px;margin-bottom:12px;">
-              Complete slot ke liye <strong>Karta ya Reader</strong> mein se koi ek + <strong>Pathi</strong> bharna kaafi hai.
+            <div class="alert-box alert-info" style="font-size:11.5px;padding:7px 10px;margin-bottom:10px;">
+              Complete slot = <strong>(Karta or Reader) + Pathi</strong>. Regular PM replaces Morning at that location.
             </div>
-            <div class="field">
-              <label for="mr-karta">Satsang Karta (SK / Outer)</label>
-              <input id="mr-karta" class="input" list="datalist-karta" placeholder="Naam select ya type karein..." />
-              <div id="mr-karta-warn"></div>
-            </div>
-            <div class="field">
-              <label for="mr-reader">Reader (SV)</label>
-              <input id="mr-reader" class="input" list="datalist-reader" placeholder="Naam select ya type karein..." />
-              <div id="mr-reader-warn"></div>
-            </div>
-            <div class="field">
-              <label for="mr-pathi">Pathi (पाठ सेवा)</label>
-              <input id="mr-pathi" class="input" list="datalist-pathi" placeholder="Naam select ya type karein..." />
-              <div id="mr-pathi-warn"></div>
-            </div>
+            <div class="field"><label for="mr-karta">1. Satsang Karta (SK / Outer)</label><input id="mr-karta" class="input" list="datalist-karta" placeholder="Select or type name..." /><div id="mr-karta-warn"></div></div>
+            <div class="field"><label for="mr-reader">2. Satsang Reader (SV)</label><input id="mr-reader" class="input" list="datalist-reader" placeholder="Select or type name..." /><div id="mr-reader-warn"></div></div>
+            <div class="field"><label for="mr-pathi">3. Pathi (P)</label><input id="mr-pathi" class="input" list="datalist-pathi" placeholder="Select or type name..." /><div id="mr-pathi-warn"></div></div>
           </div>
-
-          <div id="mr-sub-option" class="hidden" style="background:var(--info-soft);border:1px solid var(--info-border);border-radius:10px;padding:9px 12px;margin-bottom:12px;">
-            <label class="check-label" style="font-size:12px;">
-              <input type="checkbox" id="mr-log-sub" />
-              <span>Duty badli ko <strong>Substitutions Log</strong> mein auto-record karein</span>
-            </label>
-            <input id="mr-sub-reason" class="input" style="margin-top:6px;padding:6px 9px;font-size:12px;" placeholder="Reason (optional, e.g. Personal work / Leave)" />
+          <div id="mr-sub-option" class="hidden" style="background:var(--info-soft);border:1px solid var(--info-border);border-radius:9px;padding:8px 11px;margin-bottom:10px;">
+            <label class="check-label" style="font-size:12px;"><input type="checkbox" id="mr-log-sub" /> Log duty change in <strong>Substitutions Log</strong></label>
+            <input id="mr-sub-reason" class="input" style="margin-top:6px;padding:6px 9px;font-size:12px;" placeholder="Reason (optional)" />
           </div>
-
-          <div class="field" style="margin-bottom:0;">
-            <label for="mr-notes">Notes (Vani / Book / CD / Code)</label>
-            <textarea id="mr-notes" class="textarea" placeholder="Extra note, vani, CD number..."></textarea>
-          </div>
+          <div class="field" style="margin-bottom:0;"><label for="mr-notes">Notes (Code / CD / Remarks)</label><textarea id="mr-notes" class="textarea"></textarea></div>
         </div>
         <div class="modal-foot">
-          <button type="button" class="btn btn-danger-outline btn-sm" id="mr-clear-slot">Clear Duty</button>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-danger-outline btn-sm" id="mr-clear-slot">Clear Duty</button>
+            <button type="button" class="btn btn-danger-outline btn-sm hidden" id="mr-delete-slot">Delete Row</button>
+          </div>
           <div style="display:flex;gap:8px;">
             <button type="button" class="btn btn-outline" data-close="modal-roster">Cancel</button>
             <button type="submit" class="btn btn-primary">Save Duty</button>
@@ -1173,53 +1259,36 @@
   <!-- ================= MODAL: CENTER ================= -->
   <div id="modal-center" class="modal-backdrop hidden">
     <div class="modal">
-      <div class="modal-head">
-        <h3 id="mc-title">Add Location</h3>
-        <button class="modal-close" data-close="modal-center">&times;</button>
-      </div>
+      <div class="modal-head"><h3 id="mc-title">Add Location</h3><button class="modal-close" data-close="modal-center">&times;</button></div>
       <form id="form-center">
         <div class="modal-body">
           <input type="hidden" id="mc-id" />
           <div class="form-grid">
-            <div class="field form-full">
-              <label for="mc-name">Center / Point Name *</label>
-              <input id="mc-name" class="input" required placeholder="e.g. बालाघाट" />
-            </div>
+            <div class="field"><label for="mc-name">English Name (Main) *</label><input id="mc-name" class="input" required placeholder="BALAGHAT" /></div>
+            <div class="field"><label for="mc-name-hi">Hindi Name (Optional)</label><input id="mc-name-hi" class="input" placeholder="बालाघाट" /></div>
+            <div class="field"><label for="mc-code">Short Code</label><input id="mc-code" class="input" placeholder="BGT" /></div>
+            <div class="field"><label for="mc-type">Type</label><select id="mc-type" class="select"><option value="Center">Center</option><option value="Sub-Center">Sub-Center</option><option value="Satsang Point">Satsang Point</option></select></div>
+            <div class="field"><label for="mc-phone">Coordinator Phone</label><input id="mc-phone" class="input" placeholder="79745-90390" /></div>
             <div class="field">
-              <label for="mc-type">Type</label>
-              <select id="mc-type" class="select">
-                <option value="Center">Center</option>
-                <option value="Sub-Center">Sub-Center</option>
-                <option value="Satsang Point">Satsang Point</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="mc-phone">Coordinator Phone</label>
-              <input id="mc-phone" class="input" placeholder="e.g. 79745-90390" />
-            </div>
-            <div class="field">
-              <label for="mc-sun-time">Sunday Satsang Time</label>
-              <input id="mc-sun-time" class="input" value="09:30 AM" required />
-            </div>
-            <div class="field" id="mc-wed-time-wrap">
-              <label for="mc-wed-time">Wednesday Satsang Time</label>
-              <input id="mc-wed-time" class="input" value="09:00 AM" />
-            </div>
-            <div class="field form-full">
-              <div class="check-row">
-                <label class="check-label"><input type="checkbox" id="mc-has-wed" /> Wednesday Satsang bhi hota hai</label>
-                <label class="check-label"><input type="checkbox" id="mc-active" checked /> Active Location</label>
+              <label>Default Sunday Time (AM/PM)</label>
+              <div class="time-picker">
+                <select id="mcs-hr" class="select"></select><span style="font-weight:800;">:</span><select id="mcs-min" class="select"></select>
+                <div class="ampm-toggle"><button type="button" class="ampm-btn active" data-target="mcs" data-ampm="AM">AM</button><button type="button" class="ampm-btn pm" data-target="mcs" data-ampm="PM">PM</button></div>
               </div>
+              <input type="hidden" id="mcs-ampm" value="AM" />
+            </div>
+            <div class="field form-full"><div class="check-row"><label class="check-label"><input type="checkbox" id="mc-has-wed" /> Has Wednesday Satsang</label><label class="check-label"><input type="checkbox" id="mc-active" checked /> Active Location</label></div></div>
+            <div class="field form-full" id="mc-wed-time-wrap">
+              <label>Default Wednesday Time (AM/PM)</label>
+              <div class="time-picker" style="max-width:250px;">
+                <select id="mcw-hr" class="select"></select><span style="font-weight:800;">:</span><select id="mcw-min" class="select"></select>
+                <div class="ampm-toggle"><button type="button" class="ampm-btn active" data-target="mcw" data-ampm="AM">AM</button><button type="button" class="ampm-btn pm" data-target="mcw" data-ampm="PM">PM</button></div>
+              </div>
+              <input type="hidden" id="mcw-ampm" value="AM" />
             </div>
           </div>
         </div>
-        <div class="modal-foot">
-          <button type="button" class="btn btn-danger-outline btn-sm hidden" id="mc-delete-btn">Delete</button>
-          <div style="display:flex;gap:8px;margin-left:auto;">
-            <button type="button" class="btn btn-outline" data-close="modal-center">Cancel</button>
-            <button type="submit" class="btn btn-primary">Save Location</button>
-          </div>
-        </div>
+        <div class="modal-foot"><button type="button" class="btn btn-danger-outline btn-sm hidden" id="mc-delete-btn">Delete</button><div style="display:flex;gap:8px;margin-left:auto;"><button type="button" class="btn btn-outline" data-close="modal-center">Cancel</button><button type="submit" class="btn btn-primary">Save Location</button></div></div>
       </form>
     </div>
   </div>
@@ -1236,12 +1305,12 @@
           <input type="hidden" id="ms-id" />
           <div class="form-grid-3">
             <div class="field">
-              <label for="ms-name">Name (Hindi / Main) *</label>
-              <input id="ms-name" class="input" required placeholder="e.g. श्री राजेश शर्मा" />
+              <label for="ms-name">Name (English / Main) *</label>
+              <input id="ms-name" class="input" required placeholder="e.g. Shri Rajesh Sharma" />
             </div>
             <div class="field">
-              <label for="ms-name-en">Name (English, Optional)</label>
-              <input id="ms-name-en" class="input" placeholder="e.g. Shri Rajesh Sharma" />
+              <label for="ms-name-hi">Name (Hindi — Optional)</label>
+              <input id="ms-name-hi" class="input" placeholder="e.g. श्री राजेश शर्मा" />
             </div>
             <div class="field">
               <label for="ms-phone">Mobile Number</label>
@@ -1552,11 +1621,12 @@
         <div class="modal-body">
           <div class="form-grid-3">
             <div class="field">
-              <label for="rs-lang">Default Export Language</label>
-              <select id="rs-lang" class="select">
-                <option value="hi">हिंदी (Devanagari)</option>
-                <option value="en">English</option>
-              </select>
+              <label for="rs-lang">Portal View Language</label>
+              <select id="rs-lang" class="select"><option value="en">English (Default)</option><option value="hi">हिंदी (Devanagari)</option></select>
+            </div>
+            <div class="field">
+              <label for="rs-export-lang">Default Export Language</label>
+              <select id="rs-export-lang" class="select"><option value="hi">हिंदी (Hindi PDF/Word)</option><option value="en">English</option></select>
             </div>
             <div class="field">
               <label for="rs-rev-style">Revision Label Style</label>
@@ -1834,10 +1904,11 @@
     const SUPABASE_URL = 'https://mpspadpqshuugqksqmvw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_8u2Qtb-vk5jCQCqZNtr-eg_du9p8126';
     const LETTER_BUCKET = 'approval-letters';
-    const SETTINGS_STORAGE_KEY = 'balaghat_sms_report_settings_v2';
+    const SETTINGS_STORAGE_KEY = 'balaghat_sms_report_settings_v3';
 
     const DEFAULT_SETTINGS = {
-      lang: 'hi',
+      lang: 'en',
+      export_lang: 'hi',
       revised_style: 'en',
       org_hi: 'राधास्वामी सत्संग ब्यास',
       org_en: 'Radha Soami Satsang Beas',
@@ -1889,14 +1960,18 @@
       letterLinkedSewadars: new Map(),
       rosterView: 'date',
       freeScope: 'date',
-      sewSub: 'directory',
+      sewSub: 'grouped',
       centerTypeFilter: 'all',
       recStatusFilter: 'all',
       originalSlot: null,
       currentRecSewadarId: null,
       currentRecHistory: [],
       bulk: { target: null, mode: 'file', rawRows: [], parsed: [], errors: [] },
-      lastFiltered: { dashboard: [], roster: [], free: [], centers: [], sewadars: [], letters: [], leaves: [], subs: [] }
+      v3Ready: true,
+      centerById: new Map(),
+      centerByName: new Map(),
+      sel: { roster: new Set(), free: new Set(), centers: new Set(), sewadars: new Set(), letters: new Set(), leaves: new Set(), subs: new Set() },
+      lastFiltered: { dashboard: [], roster: [], free: [], centers: [], sewadars: [], sewadarGroups: [], letters: [], leaves: [], subs: [] }
     };
 
     // ========= HELPERS =========
@@ -2085,6 +2160,163 @@
       if (tabName === 'leaves') renderLeavesTab();
     }
 
+    // ========= V3 HELPERS: BILINGUAL, AM/PM PICKER, SPECIAL SATSANG, MULTI-SELECT =========
+    const CENTER_EN_TO_HI = {
+      'BALAGHAT':'बालाघाट','MANPUR':'मानपुर','KHONGATOLA':'खोंगाटोला','BAHERABHATA':'बहेराभाटा',
+      'MALAJKHAND':'मलाजखण्ड','GHOTI':'घोटी','KAMTHI':'कामथी','WARASEONI':'वारासिवनी',
+      'KANKI':'कनकी','DONGARMALI':'डोंगरमाली','SAWRI':'सावरी','BUDHIYAGAON':'बुढ़ियागांव',
+      'KUMHARI':'कुम्हारी','DOKE':'डोके','AMEDA':'अमेड़ा','YERWAGHAT':'येरवाघाट',
+      'DHUDWA':'ढुडवा','KARANJA':'कारंजा','BHORWATOLA':'भौराटोला','DULAPUR':'दुलापुर',
+      'MOHGAONKHURD':'मोहगांवखुर्द','MURRI':'मुर्री','OKASI':'ओकासी','JANWA':'जानवा',
+      'TARTOLA':'तारटोला','RANAKKODI':'रानककोड़ी','OUTER / GUEST':'बाहरी / अतिथि'
+    };
+    const CENTER_HI_TO_EN = Object.fromEntries(Object.entries(CENTER_EN_TO_HI).map(([e, hi]) => [hi, e]));
+    const DAY_HI_MAP = { Sunday:'रविवार', Monday:'सोमवार', Tuesday:'मंगलवार', Wednesday:'बुधवार', Thursday:'गुरुवार', Friday:'शुक्रवार', Saturday:'शनिवार' };
+
+    function parseTimeParts(timeStr) {
+      const m = String(timeStr || '09:30 AM').trim().match(/^(\d{1,2})\s*[:.]\s*(\d{2})\s*(AM|PM)?$/i);
+      if (!m) return { hr: '09', min: '30', ampm: /pm/i.test(String(timeStr)) ? 'PM' : 'AM' };
+      let hr = Number(m[1]), mn = Number(m[2]);
+      let ap = (m[3] || (hr >= 12 ? 'PM' : 'AM')).toUpperCase();
+      if (hr === 0) hr = 12; if (hr > 12) { hr -= 12; ap = 'PM'; }
+      return { hr: String(hr).padStart(2,'0'), min: String(Math.min(59,mn)).padStart(2,'0'), ampm: ap };
+    }
+    function getTimePeriod(tStr) { return parseTimeParts(tStr).ampm; }
+    function timeToMinutes(tStr) {
+      const p = parseTimeParts(tStr);
+      let hh = Number(p.hr) % 12; if (p.ampm === 'PM') hh += 12;
+      return hh * 60 + Number(p.min);
+    }
+    function initTimePicker(prefix) {
+      const hs = $(`${prefix}-hr`), ms = $(`${prefix}-min`);
+      if (!hs || !ms) return;
+      hs.innerHTML = Array.from({ length: 12 }, (_, i) => `<option value="${String(i+1).padStart(2,'0')}">${String(i+1).padStart(2,'0')}</option>`).join('');
+      const mins = []; for (let m = 0; m < 60; m += 5) mins.push(String(m).padStart(2,'0'));
+      ms.innerHTML = mins.map(v => `<option value="${v}">${v}</option>`).join('');
+    }
+    function setTimePicker(prefix, tStr) {
+      const p = parseTimeParts(tStr);
+      const hs = $(`${prefix}-hr`), ms = $(`${prefix}-min`);
+      if (hs) hs.value = p.hr;
+      if (ms) {
+        if (!Array.from(ms.options).some(o => o.value === p.min)) {
+          const o = document.createElement('option'); o.value = p.min; o.textContent = p.min; ms.appendChild(o);
+        }
+        ms.value = p.min;
+      }
+      if ($(`${prefix}-ampm`)) $(`${prefix}-ampm`).value = p.ampm;
+      document.querySelectorAll(`.ampm-btn[data-target="${prefix}"]`).forEach(b => b.classList.toggle('active', b.dataset.ampm === p.ampm));
+    }
+    function getTimePicker(prefix) { return `${$(`${prefix}-hr`).value}:${$(`${prefix}-min`).value} ${$(`${prefix}-ampm`).value}`; }
+
+    function displayCenterName(cOrName, lang = state.settings.lang) {
+      if (!cOrName) return '';
+      if (typeof cOrName === 'object') {
+        if (lang === 'hi') return (cOrName.name_hi && cOrName.name_hi.trim()) || CENTER_EN_TO_HI[String(cOrName.name||'').toUpperCase()] || cOrName.name || '';
+        return CENTER_HI_TO_EN[cOrName.name] || cOrName.name || '';
+      }
+      const k = String(cOrName).trim(), obj = state.centerByName.get(k.toLowerCase());
+      if (obj) return displayCenterName(obj, lang);
+      return lang === 'hi' ? (CENTER_EN_TO_HI[k.toUpperCase()] || k) : (CENTER_HI_TO_EN[k] || k);
+    }
+    function displaySewName(nOrObj, lang = state.settings.lang) {
+      if (!nOrObj) return '';
+      const obj = (typeof nOrObj === 'object') ? nOrObj : state.sewByName.get(String(nOrObj).trim().toLowerCase());
+      if (obj) {
+        if (lang === 'hi') return (obj.name_hi && obj.name_hi.trim()) || obj.name || obj.name_en || '';
+        return (obj.name_en && obj.name_en.trim()) || obj.name || obj.name_hi || '';
+      }
+      return String(nOrObj).trim();
+    }
+    function displayDayLbl(day, lang = state.settings.lang) { return lang === 'hi' ? (DAY_HI_MAP[day] || day) : day; }
+    function getRoleRank(s) { return s.is_karta ? 1 : s.is_reader ? 2 : s.is_pathi ? 3 : 4; }
+    function getRoleBadgesHtml(s, lang = state.settings.lang) {
+      const b = [];
+      if (s.is_karta) b.push(`<span class="badge badge-primary">${lang==='hi'?'सत्संगकर्ता':'Satsang Karta'}</span>`);
+      if (s.is_reader) b.push(`<span class="badge badge-info">${lang==='hi'?'वाचक':'Reader'}</span>`);
+      if (s.is_pathi) b.push(`<span class="badge badge-gold">${lang==='hi'?'पाठी':'Pathi'}</span>`);
+      return b.join(' ') || '<span class="badge badge-neutral">—</span>';
+    }
+    function checkSameDayBookings(name, dateStr, timeStr, excludeCenterId = null, excludeSlot = null) {
+      if (!name || !dateStr) return { conflicts: [], otherPeriod: [] };
+      const list = state.dateAssignments.get(`${dateStr}|${name.trim().toLowerCase()}`) || [];
+      const myP = getTimePeriod(timeStr);
+      const others = list.filter(a => !(excludeCenterId !== null && a.centerId === Number(excludeCenterId) && (!excludeSlot || (a.slot || 'Regular') === excludeSlot)));
+      return { conflicts: others.filter(a => a.period === myP), otherPeriod: others.filter(a => a.period !== myP) };
+    }
+    function dutyWarnV3(name, ds, tStr, cId, slot) {
+      if (!name) return '';
+      const out = [];
+      if (isOnLeave(name, ds)) out.push(`<span class="duty-warn danger">LEAVE</span>`);
+      const { conflicts, otherPeriod } = checkSameDayBookings(name, ds, tStr, cId, slot);
+      if (conflicts.length) out.push(`<span class="duty-warn danger" title="Conflict (${getTimePeriod(tStr)}): ${esc(conflicts.map(x=>displayCenterName(x.centerName)+' '+x.time).join(', '))}">DBL</span>`);
+      else if (otherPeriod.length) out.push(`<span class="duty-warn ok" title="AM+PM OK: ${esc(otherPeriod.map(x=>displayCenterName(x.centerName)+' '+x.time).join(', '))}">AM+PM</span>`);
+      const al = getAlertForName(name);
+      if (al) {
+        if (al.alert_status === 'Expired') out.push(`<span class="duty-warn danger">EXP</span>`);
+        else if (al.alert_status === 'Re-recording Needed') out.push(`<span class="duty-warn danger">RE-REC</span>`);
+        else if (al.alert_status === 'Due Soon (1 Month)') out.push(`<span class="duty-warn">DUE</span>`);
+      }
+      return out.join('');
+    }
+    function updateBulkBar(key) {
+      const cnt = state.sel[key].size;
+      const bar = $(`bulk-bar-${key}`), lbl = $(`bulk-cnt-${key}`);
+      if (bar) {
+        if (key === 'sewadars' && state.sewSub === 'letters') bar.classList.add('hidden');
+        else if (key === 'letters' && state.sewSub !== 'letters') bar.classList.add('hidden');
+        else bar.classList.toggle('hidden', cnt === 0);
+      }
+      if (lbl) lbl.textContent = `${cnt} selected`;
+    }
+    function clearSel(key) {
+      state.sel[key].clear(); updateBulkBar(key);
+      if (key === 'roster') renderRosterTab();
+      if (key === 'free') renderFreeTab();
+      if (key === 'centers') renderCentersTab();
+      if (key === 'sewadars' || key === 'letters') renderSewadarsTab();
+      if (key === 'leaves' || key === 'subs') renderLeavesTab();
+    }
+    function syncLangPills() {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.setlang === state.settings.lang));
+      document.querySelectorAll('.explang-btn').forEach(b => b.classList.toggle('active', b.dataset.setexplang === (state.settings.export_lang || 'hi')));
+    }
+    function buildSlotsForRange(startStr, endStr, onlyExactDate = false) {
+      const activeC = state.centers.filter(c => c.is_active).sort((a,b) => a.name.localeCompare(b.name));
+      const slots = [], emitted = new Set(), dateSet = new Set();
+      if (onlyExactDate) dateSet.add(startStr);
+      else {
+        let cur = startStr;
+        while (cur <= endStr) { const d = getDayName(cur); if (d==='Sunday'||d==='Wednesday') dateSet.add(cur); cur = addDays(cur,1); }
+        for (const r of state.roster) if (r.satsang_date >= startStr && r.satsang_date <= endStr) dateSet.add(r.satsang_date);
+      }
+      for (const ds of Array.from(dateSet).sort()) {
+        const day = getDayName(ds), isReg = (day==='Sunday'||day==='Wednesday');
+        if (isReg) {
+          for (const c of activeC) {
+            if (day==='Wednesday' && !c.has_wednesday) continue;
+            const rec = state.rosterMap.get(`${c.id}|${ds}|Regular`) || null;
+            const defT = day==='Wednesday' ? (c.wednesday_time||'09:00 AM') : (c.sunday_time||'09:30 AM');
+            const time = rec?.satsang_time || defT;
+            const k = rec?.karta?.trim()||'', r = rec?.reader?.trim()||'', p = rec?.pathi?.trim()||'';
+            const key = `${c.id}|${ds}|Regular`; emitted.add(key);
+            slots.push({ key, rosterId: rec?.id||null, center: c, date: ds, day, isOtherDay: false, time, sessionSlot: 'Regular', isSpecial: !!rec?.is_special, specialLabel: rec?.special_label||'', isCassette: !!rec?.is_cassette, karta: k, reader: r, pathi: p, notes: rec?.notes||'', missing: getSlotMissing(!!rec?.is_cassette, k, r, p) });
+          }
+        }
+        for (const rec of state.roster) {
+          if (rec.satsang_date !== ds) continue;
+          const sl = rec.session_slot || 'Regular', key = `${rec.center_id}|${ds}|${sl}`;
+          if (emitted.has(key)) continue;
+          const c = state.centerById.get(rec.center_id); if (!c) continue;
+          emitted.add(key);
+          const k = rec.karta?.trim()||'', r = rec.reader?.trim()||'', p = rec.pathi?.trim()||'';
+          slots.push({ key, rosterId: rec.id, center: c, date: ds, day, isOtherDay: !isReg, time: rec.satsang_time||'09:30 AM', sessionSlot: sl, isSpecial: !!rec.is_special || sl==='Special' || !isReg, specialLabel: rec.special_label||'', isCassette: !!rec.is_cassette, karta: k, reader: r, pathi: p, notes: rec.notes||'', missing: getSlotMissing(!!rec.is_cassette, k, r, p) });
+        }
+      }
+      slots.sort((a,b) => a.date.localeCompare(b.date) || (timeToMinutes(a.time)-timeToMinutes(b.time)) || a.center.name.localeCompare(b.center.name) || (a.sessionSlot==='Regular'?-1:1));
+      return slots;
+    }
+
     // ========= DATA LOADING =========
     async function loadAllData() {
       setLoading(true);
@@ -2179,9 +2411,7 @@
     function saveLocalSettings() {
       try { localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(state.settings)); } catch (_e) {}
     }
-    function updateLangButton() {
-      $('btn-report-lang').textContent = state.settings.lang === 'en' ? '🌐 English' : '🌐 हिंदी';
-    }
+    function updateLangButton() { syncLangPills(); }
 
     async function ensureRosterMonthLoaded(monthKey, silent = false) {
       if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return;
@@ -2206,35 +2436,44 @@
     }
 
     function rebuildIndexes() {
-      state.rosterMap = new Map();
-      state.dateAssignments = new Map();
-      const cNameById = new Map(state.centers.map(c => [c.id, c.name]));
+      state.centerById = new Map(); state.centerByName = new Map();
+      for (const c of state.centers) {
+        state.centerById.set(c.id, c);
+        state.centerByName.set((c.name || '').trim().toLowerCase(), c);
+        if (c.name_hi) state.centerByName.set(c.name_hi.trim().toLowerCase(), c);
+      }
+      state.rosterMap = new Map(); state.dateAssignments = new Map();
       for (const row of state.roster) {
-        state.rosterMap.set(`${row.center_id}|${row.satsang_date}`, row);
+        const sl = row.session_slot || 'Regular';
+        state.rosterMap.set(`${row.center_id}|${row.satsang_date}|${sl}`, row);
+        if (sl === 'Regular') state.rosterMap.set(`${row.center_id}|${row.satsang_date}`, row);
         if (row.is_cassette) continue;
-        const cname = cNameById.get(row.center_id) || `#${row.center_id}`;
+        const cname = state.centerById.get(row.center_id)?.name || `#${row.center_id}`;
+        const period = getTimePeriod(row.satsang_time || '09:30 AM');
         const addAssign = (nm, role) => {
-          const k = (nm || '').trim().toLowerCase();
-          if (!k) return;
+          const k = (nm || '').trim().toLowerCase(); if (!k) return;
           const key = `${row.satsang_date}|${k}`;
           if (!state.dateAssignments.has(key)) state.dateAssignments.set(key, []);
-          state.dateAssignments.get(key).push({ centerId: row.center_id, centerName: cname, role });
+          state.dateAssignments.get(key).push({ rosterId: row.id, centerId: row.center_id, centerName: cname, role, time: row.satsang_time || '09:30 AM', period, slot: sl });
         };
-        addAssign(row.karta, 'Karta');
-        addAssign(row.reader, 'Reader');
-        addAssign(row.pathi, 'Pathi');
+        addAssign(row.karta, 'Karta'); addAssign(row.reader, 'Reader'); addAssign(row.pathi, 'Pathi');
       }
-      state.alertByName = new Map();
-      state.alertById = new Map();
-      for (const a of state.alerts) {
-        state.alertById.set(a.sewadar_id, a);
-        state.alertByName.set((a.name || '').trim().toLowerCase(), a);
-      }
-      state.sewById = new Map();
-      state.sewByName = new Map();
+      state.alertByName = new Map(); state.alertById = new Map();
+      for (const a of state.alerts) { state.alertById.set(a.sewadar_id, a); state.alertByName.set((a.name || '').trim().toLowerCase(), a); }
+      state.sewById = new Map(); state.sewByName = new Map();
       for (const s of state.sewadars) {
         state.sewById.set(s.id, s);
         state.sewByName.set((s.name || '').trim().toLowerCase(), s);
+        if (s.name_en) state.sewByName.set(s.name_en.trim().toLowerCase(), s);
+        if (s.name_hi) state.sewByName.set(s.name_hi.trim().toLowerCase(), s);
+      }
+      state.v3Ready = (state.centers.length === 0 || ('name_hi' in state.centers[0])) && (state.roster.length === 0 || ('session_slot' in state.roster[0]));
+      const mcSel = $('mr-center-select');
+      if (mcSel) {
+        const prev = mcSel.value;
+        mcSel.innerHTML = state.centers.filter(c=>c.is_active).sort((a,b)=>a.name.localeCompare(b.name))
+          .map(c=>`<option value="${c.id}">${esc(displayCenterName(c))}${c.center_type!=='Center'?` (${c.center_type})`:''}</option>`).join('');
+        if (prev) mcSel.value = prev;
       }
     }
 
@@ -2318,7 +2557,7 @@
       return ($('roster-date').value || getTodayIST()).slice(0, 7);
     }
     function buildMonthSnapshot(monthKey) {
-      const slots = buildSlotsForDates(getMonthSatsangDates(monthKey));
+      const slots = buildSlotsForRange(getMonthRange(monthKey).start, getMonthRange(monthKey).end, false);
       const snap = {};
       for (const s of slots) {
         snap[`${s.center.id}|${s.date}`] = {
@@ -2364,7 +2603,7 @@
     }
 
     async function saveNewRevisionSnapshot(monthKey, refNo, issuedDate, notesText = '') {
-      if (!state.v2Ready) { toast('Pehle Supabase mein upgrade_v2.sql Run karein.', 'warning'); return null; }
+      if (!state.v2Ready) { toast('Pehle Supabase mein upgrade_v3.sql Run karein.', 'warning'); return null; }
       const { latest, diffs } = computeMonthDiff(monthKey);
       const revNo = latest ? latest.rev_no + 1 : 0;
       const label = formatRevLabel(revNo, state.settings.revised_style);
@@ -2403,90 +2642,45 @@
 
     // ========= DASHBOARD =========
     function renderDashboard() {
-      const today = getTodayIST();
-      const curMonth = getMonthIST();
-      const activeLeaves = state.leaves.filter(l => l.from_date <= today && today <= l.to_date).length;
-      const monthSubs = state.substitutions.filter(s => (s.satsang_date || '').startsWith(curMonth)).length;
-      const slots14 = buildSlotsForDates(getUpcomingSatsangDates(today, 14));
+      const today = getTodayIST(), curMonth = getMonthIST();
+      const slots14 = buildSlotsForRange(today, addDays(today, 13));
       const empty14 = slots14.filter(s => s.missing.length > 0);
       const dueRecAlerts = getDueRecordingAlerts();
-
-      $('kpi-leaves').textContent = activeLeaves;
+      $('kpi-leaves').textContent = state.leaves.filter(l => l.from_date <= today && today <= l.to_date).length;
       $('kpi-empty').textContent = empty14.length;
-      $('kpi-subs').textContent = monthSubs;
+      $('kpi-subs').textContent = state.substitutions.filter(s => (s.satsang_date||'').startsWith(curMonth)).length;
       $('kpi-rec').textContent = dueRecAlerts.length;
-      $('empty-list-badge').textContent = empty14.length;
-      $('rec-list-badge').textContent = dueRecAlerts.length;
-      $('dash-user-line').textContent = `Logged in as ${state.user?.email || 'Admin'} • Today: ${fmtDateWithDay(today)} (IST)`;
+      $('empty-list-badge').textContent = empty14.length; $('rec-list-badge').textContent = dueRecAlerts.length;
+      $('dash-user-line').textContent = `${state.user?.email||'Admin'} • Today: ${fmtDateWithDay(today)} • View: ${state.settings.lang.toUpperCase()} • Export: ${(state.settings.export_lang||'hi').toUpperCase()}`;
 
-      $('dash-empty-list').innerHTML = empty14.length === 0
-        ? `<div class="empty-state"><strong>All Upcoming Duties Complete!</strong>Agle 14 dino mein koi slot incomplete nahi hai.</div>`
-        : empty14.slice(0, 60).map(s => `
-          <div class="alert-row" data-edit-center="${s.center.id}" data-edit-date="${s.date}" data-edit-day="${s.day}" data-edit-time="${esc(s.time)}">
-            <div>
-              <div class="alert-row-title">${esc(s.center.name)}</div>
-              <div class="alert-row-meta">⊗ Missing: ${esc(s.missing.join(' + '))}</div>
-              <div class="alert-row-meta muted">${esc(s.day)} &bull; ${esc(s.time)}</div>
-            </div>
-            <span class="badge badge-danger">${esc(fmtDate(s.date))}</span>
-          </div>`).join('');
+      $('dash-empty-list').innerHTML = !empty14.length
+        ? `<div class="empty-state"><strong>All Upcoming Duties Complete!</strong></div>`
+        : empty14.slice(0,60).map(s => `<div class="alert-row" data-edit-slot="${esc(s.key)}"><div><div class="alert-row-title">${esc(displayCenterName(s.center))}</div><div class="alert-row-meta">⊗ Missing: ${esc(s.missing.join(' + '))}</div><div class="alert-row-meta muted">${esc(displayDayLbl(s.day))} &bull; ${esc(s.time)}${s.isSpecial?' • SPECIAL':''}</div></div><span class="badge badge-danger">${esc(fmtDate(s.date))}</span></div>`).join('');
 
-      $('dash-rec-list').innerHTML = dueRecAlerts.length === 0
-        ? `<div class="empty-state"><strong>No Renewal Alerts</strong>Sabhi recordings safe hain.</div>`
+      $('dash-rec-list').innerHTML = !dueRecAlerts.length
+        ? `<div class="empty-state"><strong>No Renewal Alerts</strong></div>`
         : dueRecAlerts.map(a => {
-          const isExp = a.alert_status === 'Expired' || a.alert_status === 'Re-recording Needed';
-          const meta = a.alert_status === 'Expired'
-            ? `Expired ${Math.abs(a.days_left || 0)}d ago (${fmtDate(a.approval_valid_till, true)})`
-            : a.alert_status === 'Re-recording Needed' ? 'Re-recording required' : `Valid till ${fmtDate(a.approval_valid_till, true)} • ${a.days_left}d left`;
-          return `
-            <div class="alert-row" data-open-rec="${a.sewadar_id}">
-              <div>
-                <div class="alert-row-title">${esc(a.name)}</div>
-                <div class="alert-row-meta ${isExp ? '' : 'warn'}">${esc(meta)}</div>
-                <div class="alert-row-meta muted">${esc(a.recorded_role || 'Role N/A')}${a.home_center ? ' • ' + esc(a.home_center) : ''}</div>
-              </div>
-              <span class="badge ${isExp ? 'badge-danger' : 'badge-warning'}">${a.alert_status === 'Due Soon (1 Month)' ? '1M Due' : esc(a.alert_status)}</span>
-            </div>`;
+          const isExp = a.alert_status==='Expired'||a.alert_status==='Re-recording Needed';
+          const meta = a.alert_status==='Expired'?`Expired ${Math.abs(a.days_left||0)}d ago`:a.alert_status==='Re-recording Needed'?'Re-recording required':`Valid till ${fmtDate(a.approval_valid_till,true)} (${a.days_left}d)`;
+          return `<div class="alert-row" data-open-rec="${a.sewadar_id}"><div><div class="alert-row-title">${esc(displaySewName(a.name))}</div><div class="alert-row-meta ${isExp?'':'warn'}">${esc(meta)}</div><div class="alert-row-meta muted">${esc(displayCenterName(a.home_center||''))}</div></div><span class="badge ${isExp?'badge-danger':'badge-warning'}">${a.alert_status==='Due Soon (1 Month)'?'1M Due':esc(a.alert_status)}</span></div>`;
         }).join('');
 
       const rangeDays = Number($('dash-range').value || 14);
-      const dayF = $('dash-day-filter').value;
-      const timeF = $('dash-time-filter').value;
-      const statusF = $('dash-status-filter').value;
-      const q = $('dash-search').value.trim().toLowerCase();
+      let sched = buildSlotsForRange(today, addDays(today, rangeDays - 1));
+      const dayF = $('dash-day-filter').value, timeF = $('dash-time-filter').value, statusF = $('dash-status-filter').value, q = $('dash-search').value.trim().toLowerCase();
+      if (dayF==='other') sched = sched.filter(s=>s.isOtherDay); else if (dayF!=='all') sched = sched.filter(s=>s.day===dayF);
+      if (timeF==='morning') sched = sched.filter(s=>!isEveningTime(s.time)); if (timeF==='evening') sched = sched.filter(s=>isEveningTime(s.time));
+      if (statusF==='incomplete') sched = sched.filter(s=>s.missing.length>0); if (statusF==='complete') sched = sched.filter(s=>!s.isCassette&&!s.missing.length);
+      if (statusF==='special') sched = sched.filter(s=>s.isSpecial); if (statusF==='cassette') sched = sched.filter(s=>s.isCassette);
+      if (q) sched = sched.filter(s=>[s.center.name,s.center.name_hi,s.karta,s.reader,s.pathi,s.specialLabel,s.notes].join(' ').toLowerCase().includes(q));
+      state.lastFiltered.dashboard = sched; $('dash-count-pill').textContent = `${sched.length} rows`;
 
-      let sched = buildSlotsForDates(getUpcomingSatsangDates(today, rangeDays));
-      if (dayF !== 'all') sched = sched.filter(s => s.day === dayF);
-      if (timeF === 'morning') sched = sched.filter(s => !isEveningTime(s.time));
-      if (timeF === 'evening') sched = sched.filter(s => isEveningTime(s.time));
-      if (statusF === 'incomplete') sched = sched.filter(s => s.missing.length > 0);
-      if (statusF === 'complete') sched = sched.filter(s => !s.isCassette && s.missing.length === 0);
-      if (statusF === 'cassette') sched = sched.filter(s => s.isCassette);
-      if (q) sched = sched.filter(s => [s.center.name, s.karta, s.reader, s.pathi, s.notes].join(' ').toLowerCase().includes(q));
-      state.lastFiltered.dashboard = sched;
-      $('dash-count-pill').textContent = `${sched.length} rows`;
-
-      $('dash-schedule-body').innerHTML = sched.length === 0
-        ? `<tr><td colspan="6"><div class="empty-state"><strong>No rows match filter</strong>Filter clear karke dobara check karein.</div></td></tr>`
+      $('dash-schedule-body').innerHTML = !sched.length
+        ? `<tr><td colspan="6"><div class="empty-state"><strong>No rows match filter</strong></div></td></tr>`
         : sched.map(s => {
-          const cls = s.isCassette ? 'row-cassette' : isEveningTime(s.time) ? 'row-evening' : '';
-          const stBadge = s.isCassette
-            ? `<span class="badge badge-gold">Cassette</span>`
-            : s.missing.length === 0 ? `<span class="badge badge-success">Complete</span>` : `<span class="badge badge-danger">${esc(s.missing.join(' + '))}</span>`;
-          return `
-            <tr class="${cls}">
-              <td>
-                <div class="cell-main">${esc(s.center.name)}</div>
-                <div class="cell-sub"><span>${esc(fmtDateWithDay(s.date))}</span><span class="badge ${isEveningTime(s.time) ? 'badge-primary' : s.day === 'Wednesday' ? 'badge-info' : 'badge-neutral'}">${esc(s.time)}</span></div>
-              </td>
-              ${s.isCassette
-                ? `<td colspan="3"><span class="cassette-pill">📼 Audio / Cassette</span> ${esc(s.notes || '')}</td>`
-                : `<td>${s.karta ? `${esc(s.karta)}${dutyWarningBadge(s.karta, s.date, s.center.id)}` : '—'}</td>
-                   <td>${s.reader ? `${esc(s.reader)}${dutyWarningBadge(s.reader, s.date, s.center.id)}` : '—'}</td>
-                   <td>${s.pathi ? `${esc(s.pathi)}${dutyWarningBadge(s.pathi, s.date, s.center.id)}` : `<span class="unassigned">MISSING</span>`}</td>`}
-              <td>${stBadge}</td>
-              <td class="no-print"><button class="btn btn-outline btn-xs" data-edit-center="${s.center.id}" data-edit-date="${s.date}" data-edit-day="${s.day}" data-edit-time="${esc(s.time)}">Edit</button></td>
-            </tr>`;
+          const cls = s.isSpecial?'row-special':s.isCassette?'row-cassette':isEveningTime(s.time)?'row-evening':'';
+          const stB = s.isCassette?'<span class="badge badge-gold">Cassette</span>':!s.missing.length?'<span class="badge badge-success">Complete</span>':`<span class="badge badge-danger">${esc(s.missing.join('+'))}</span>`;
+          return `<tr class="${cls}"><td><div><span class="loc-highlight sm">${esc(displayCenterName(s.center))}</span> ${s.isSpecial?'<span class="badge badge-indigo">SPECIAL</span>':''}</div><div class="cell-sub"><span>${esc(fmtDate(s.date))} (${esc(displayDayLbl(s.day).slice(0,3))})</span><span class="badge ${isEveningTime(s.time)?'badge-indigo':'badge-neutral'}">${esc(s.time)}</span></div></td>${s.isCassette?`<td colspan="3"><span class="cassette-pill">📼 Audio / Cassette</span> ${esc(s.notes||'')}</td>`:`<td>${s.karta?`${esc(displaySewName(s.karta))}${dutyWarnV3(s.karta,s.date,s.time,s.center.id,s.sessionSlot)}`:'—'}</td><td>${s.reader?`${esc(displaySewName(s.reader))}${dutyWarnV3(s.reader,s.date,s.time,s.center.id,s.sessionSlot)}`:'—'}</td><td>${s.pathi?`${esc(displaySewName(s.pathi))}${dutyWarnV3(s.pathi,s.date,s.time,s.center.id,s.sessionSlot)}`:'<span class="unassigned">MISSING</span>'}</td>`}<td>${stB}</td><td class="no-print"><button class="btn btn-outline btn-xs" data-edit-slot="${esc(s.key)}">Edit</button></td></tr>`;
         }).join('');
     }
 
@@ -2498,607 +2692,321 @@
       $('roster-mark-cassette').classList.toggle('hidden', isMonth);
       $('roster-clear-cassette').classList.toggle('hidden', isMonth);
       document.querySelectorAll('#roster-view-tabs .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.rview === state.rosterView));
+      const dateStr = $('roster-date').value || getNextWeekday(0); if (!$('roster-date').value) $('roster-date').value = dateStr;
+      const monthKey = isMonth ? ($('roster-month').value || getMonthIST()) : dateStr.slice(0,7); if (!$('roster-month').value) $('roster-month').value = monthKey;
 
-      const dateStr = $('roster-date').value || getNextWeekday(0);
-      if (!$('roster-date').value) $('roster-date').value = dateStr;
-      const monthKey = isMonth ? ($('roster-month').value || getMonthIST()) : dateStr.slice(0, 7);
-      if (!$('roster-month').value) $('roster-month').value = monthKey;
-
-      let dateItems;
-      if (isMonth) {
-        dateItems = getMonthSatsangDates(monthKey);
-        $('roster-date-label').textContent = getMonthLabel(monthKey, state.settings.lang);
-        $('roster-date-label').className = 'badge badge-primary';
-      } else {
-        const day = getDayName(dateStr);
-        dateItems = [{ date: dateStr, day: day === 'Wednesday' ? 'Wednesday' : 'Sunday' }];
-        $('roster-date-label').textContent = `${day} • ${fmtDate(dateStr, true)}`;
-        $('roster-date-label').className = `badge ${day === 'Wednesday' ? 'badge-info' : day === 'Sunday' ? 'badge-primary' : 'badge-warning'}`;
-      }
+      let rows;
+      if (isMonth) { const r = getMonthRange(monthKey); rows = buildSlotsForRange(r.start, r.end, false); $('roster-date-label').textContent = getMonthLabel(monthKey); $('roster-date-label').className = 'badge badge-primary'; }
+      else { const d = getDayName(dateStr); rows = buildSlotsForRange(dateStr, dateStr, true); $('roster-date-label').textContent = `${displayDayLbl(d)} • ${fmtDate(dateStr,true)}`; $('roster-date-label').className = `badge ${d==='Wednesday'?'badge-info':d==='Sunday'?'badge-primary':'badge-indigo'}`; }
 
       const { latest, diffs, changedKeys } = computeMonthDiff(monthKey);
-      const revBanner = $('roster-rev-banner');
-      if (!state.v2Ready) {
-        revBanner.classList.add('hidden');
-      } else if (!latest) {
-        revBanner.classList.remove('hidden', 'clean');
-        $('roster-rev-banner-text').innerHTML = `<strong>${esc(getMonthLabel(monthKey, 'en'))}:</strong> Abhi tak koi <strong>Original Issued Snapshot</strong> save nahi hua. Schedule final hone par <strong>Issue / Save Revision</strong> dabayein.`;
-        $('btn-rev-copy-diff').classList.add('hidden');
-      } else if (diffs.length === 0) {
-        revBanner.classList.remove('hidden');
-        revBanner.classList.add('clean');
-        $('roster-rev-banner-text').innerHTML = `✓ <strong>${esc(latest.label)}</strong> issued (${esc(fmtDateDMY(latest.issued_date))}) — koi duty change nahi hua hai.`;
-        $('btn-rev-copy-diff').classList.add('hidden');
-      } else {
-        revBanner.classList.remove('hidden', 'clean');
-        const nextLbl = formatRevLabel(latest.rev_no + 1, state.settings.revised_style);
-        $('roster-rev-banner-text').innerHTML = `⚠ Last issued: <strong>${esc(latest.label)}</strong> (${esc(fmtDateDMY(latest.issued_date))}) — <strong>${diffs.length} duties changed</strong>! Next export par auto heading: <strong>${esc(nextLbl)}</strong>`;
-        $('btn-rev-copy-diff').classList.remove('hidden');
-      }
+      const rb = $('roster-rev-banner');
+      if (!state.v2Ready) rb.classList.add('hidden');
+      else if (!latest) { rb.classList.remove('hidden','clean'); $('roster-rev-banner-text').innerHTML = `<strong>${esc(getMonthLabel(monthKey,'en'))}:</strong> No Official Snapshot yet. Click <strong>Issue Rev</strong> once finalized.`; $('btn-rev-copy-diff').classList.add('hidden'); }
+      else if (!diffs.length) { rb.classList.remove('hidden'); rb.classList.add('clean'); $('roster-rev-banner-text').innerHTML = `✓ <strong>${esc(latest.label)}</strong> issued (${esc(fmtDateDMY(latest.issued_date))}) — 0 changes.`; $('btn-rev-copy-diff').classList.add('hidden'); }
+      else { rb.classList.remove('hidden','clean'); $('roster-rev-banner-text').innerHTML = `⚠ Last issued: <strong>${esc(latest.label)}</strong> — <strong>${diffs.length} changed</strong>. Next export: <strong>${esc(formatRevLabel(latest.rev_no+1,state.settings.revised_style))}</strong>`; $('btn-rev-copy-diff').classList.remove('hidden'); }
 
-      let rows = buildSlotsForDates(dateItems).map(s => ({ ...s, isChanged: changedKeys.has(`${s.center.id}|${s.date}`) }));
-      let completeCnt = 0, cassCnt = 0, incCnt = 0;
-      for (const s of rows) {
-        if (s.isCassette) cassCnt++;
-        else if (s.missing.length === 0) completeCnt++;
-        else incCnt++;
-      }
+      rows = rows.map(s => ({ ...s, isChanged: changedKeys.has(`${s.center.id}|${s.date}`) || changedKeys.has(s.key) }));
+      const tf=$('roster-type-filter').value, df=$('roster-day-filter').value, tmf=$('roster-time-filter').value, mf=$('roster-mode-filter').value, sf=$('roster-status-filter').value, q=$('roster-search').value.trim().toLowerCase();
+      if (tf!=='all') rows = rows.filter(s=>s.center.center_type===tf);
+      if (df==='other') rows = rows.filter(s=>s.isOtherDay); else if (df!=='all') rows = rows.filter(s=>s.day===df);
+      if (tmf==='morning') rows = rows.filter(s=>!isEveningTime(s.time)); if (tmf==='evening') rows = rows.filter(s=>isEveningTime(s.time));
+      if (mf==='live') rows = rows.filter(s=>!s.isCassette && !s.isSpecial); if (mf==='special') rows = rows.filter(s=>s.isSpecial); if (mf==='cassette') rows = rows.filter(s=>s.isCassette);
+      if (sf==='incomplete') rows = rows.filter(s=>s.missing.length>0); if (sf==='complete') rows = rows.filter(s=>!s.isCassette && !s.missing.length);
+      if (sf==='leave') rows = rows.filter(s=>!s.isCassette && [s.karta,s.reader,s.pathi].some(n=>n&&isOnLeave(n,s.date)));
+      if (sf==='recdue') rows = rows.filter(s=>!s.isCassette && [s.karta,s.reader,s.pathi].some(n=>{const a=n&&getAlertForName(n);return a&&['Expired','Due Soon (1 Month)','Re-recording Needed'].includes(a.alert_status);}));
+      if (sf==='double') rows = rows.filter(s=>!s.isCassette && [s.karta,s.reader,s.pathi].some(n=>n&&checkSameDayBookings(n,s.date,s.time,s.center.id,s.sessionSlot).conflicts.length>0));
+      if (sf==='revised') rows = rows.filter(s=>s.isChanged);
+      if (q) rows = rows.filter(s=>[s.center.name,s.center.name_hi,s.karta,s.reader,s.pathi,s.specialLabel,s.notes,s.date].join(' ').toLowerCase().includes(q));
 
-      const typeF = $('roster-type-filter').value;
-      const dayF = $('roster-day-filter').value;
-      const timeF = $('roster-time-filter').value;
-      const modeF = $('roster-mode-filter').value;
-      const stF = $('roster-status-filter').value;
-      const q = $('roster-search').value.trim().toLowerCase();
+      state.lastFiltered.roster = rows; $('roster-count-pill').textContent = `${rows.length} rows`;
+      let comp=0, cass=0, inc=0, spec=0; rows.forEach(s=>{if(s.isSpecial)spec++; if(s.isCassette)cass++; else if(!s.missing.length)comp++; else inc++;});
+      $('roster-meta-strip').innerHTML = `<span><strong>Scope:</strong> ${esc(isMonth?getMonthLabel(monthKey):fmtDateWithDay(dateStr))}</span><span style="color:var(--success);"><strong>Complete:</strong> ${comp}</span><span style="color:#4338ca;"><strong>Special:</strong> ${spec}</span><span style="color:#8b5e14;"><strong>Cassette:</strong> ${cass}</span><span style="color:var(--danger);"><strong>Incomplete:</strong> ${inc}</span>`;
+      $('sel-all-roster').checked = rows.length>0 && rows.every(s=>state.sel.roster.has(s.key)); updateBulkBar('roster');
 
-      const hasLeaveAlert = (s) => !s.isCassette && [s.karta, s.reader, s.pathi].some(nm => nm && isOnLeave(nm, s.date));
-      const hasRecDue = (s) => !s.isCassette && [s.karta, s.reader, s.pathi].some(nm => {
-        const a = nm && getAlertForName(nm);
-        return a && ['Expired', 'Due Soon (1 Month)', 'Re-recording Needed'].includes(a.alert_status);
-      });
-      const hasDouble = (s) => !s.isCassette && [s.karta, s.reader, s.pathi].some(nm => nm && getDoubleBookings(nm, s.date, s.center.id).length > 0);
-
-      if (typeF !== 'all') rows = rows.filter(s => s.center.center_type === typeF);
-      if (dayF !== 'all') rows = rows.filter(s => s.day === dayF);
-      if (timeF === 'morning') rows = rows.filter(s => !isEveningTime(s.time));
-      if (timeF === 'evening') rows = rows.filter(s => isEveningTime(s.time));
-      if (modeF === 'live') rows = rows.filter(s => !s.isCassette);
-      if (modeF === 'cassette') rows = rows.filter(s => s.isCassette);
-      if (stF === 'incomplete') rows = rows.filter(s => s.missing.length > 0);
-      if (stF === 'complete') rows = rows.filter(s => !s.isCassette && s.missing.length === 0);
-      if (stF === 'leave') rows = rows.filter(hasLeaveAlert);
-      if (stF === 'recdue') rows = rows.filter(hasRecDue);
-      if (stF === 'double') rows = rows.filter(hasDouble);
-      if (stF === 'revised') rows = rows.filter(s => s.isChanged);
-      if (q) rows = rows.filter(s => [s.center.name, s.karta, s.reader, s.pathi, s.notes, s.date].join(' ').toLowerCase().includes(q));
-
-      state.lastFiltered.roster = rows;
-      $('roster-count-pill').textContent = `${rows.length} rows`;
-      $('roster-meta-strip').innerHTML = `
-        <span><strong>Scope:</strong> ${esc(isMonth ? getMonthLabel(monthKey, 'en') : fmtDateWithDay(dateStr))}</span>
-        <span style="color:var(--success);"><strong>Complete:</strong> ${completeCnt}</span>
-        <span style="color:#8b5e14;"><strong>Cassette:</strong> ${cassCnt}</span>
-        <span style="color:var(--danger);"><strong>Incomplete:</strong> ${incCnt}</span>
-        ${diffs.length > 0 ? `<span style="color:#c2410c;"><strong>Changed vs Issue:</strong> ${diffs.length}</span>` : ''}
-      `;
-
-      $('roster-table-body').innerHTML = rows.length === 0
-        ? `<tr><td colspan="7"><div class="empty-state"><strong>Koi roster entry match nahi hui</strong>Date/Month badlein ya Clear Filters dabayein.</div></td></tr>`
+      $('roster-table-body').innerHTML = !rows.length
+        ? `<tr><td colspan="8"><div class="empty-state"><strong>No sessions match</strong>Click <strong>+ Special Satsang</strong> to add an extra or non-Sun/Wed session.</div></td></tr>`
         : rows.map(s => {
-          const trCls = s.isChanged ? 'row-revised' : s.isCassette ? 'row-cassette' : isEveningTime(s.time) ? 'row-evening' : '';
-          return `
-            <tr class="${trCls}">
-              <td>
-                <div class="cell-main">${esc(s.center.name)} ${s.isChanged ? `<span class="badge badge-rev">REVISED</span>` : ''}</div>
-                <div class="cell-sub">
-                  <span>${esc(fmtDate(s.date, isMonth))} (${esc(s.day.slice(0,3))})</span>
-                  <span class="badge ${isEveningTime(s.time) ? 'badge-primary' : s.day === 'Wednesday' ? 'badge-info' : 'badge-neutral'}">${esc(s.time)}</span>
-                  ${s.center.center_type !== 'Center' ? `<span class="badge badge-neutral">${esc(s.center.center_type)}</span>` : ''}
-                </div>
-              </td>
-              <td>${s.isCassette ? `<span class="cassette-pill">Cassette</span>` : `<span class="badge badge-neutral">Live</span>`}</td>
-              ${s.isCassette
-                ? `<td colspan="3" style="color:#8b5e14;font-weight:600;">📼 ${esc(s.notes || 'Audio / Cassette Satsang')}</td>`
-                : `<td>${s.karta ? `${esc(s.karta)}${dutyWarningBadge(s.karta, s.date, s.center.id)}` : '<span style="color:var(--text-subtle);">—</span>'}</td>
-                   <td>${s.reader ? `${esc(s.reader)}${dutyWarningBadge(s.reader, s.date, s.center.id)}` : '<span style="color:var(--text-subtle);">—</span>'}</td>
-                   <td>${s.pathi ? `${esc(s.pathi)}${dutyWarningBadge(s.pathi, s.date, s.center.id)}` : `<span class="unassigned">MISSING</span>`}</td>`}
-              <td style="font-size:11.5px;color:var(--text-muted);max-width:210px;">
-                ${!s.isCassette && s.missing.length === 0 ? `<span class="badge badge-success" style="margin-bottom:2px;">Complete</span><br>` : ''}
-                ${!s.isCassette && s.missing.length > 0 ? `<span class="badge badge-danger" style="margin-bottom:2px;">Need: ${esc(s.missing.join(' + '))}</span><br>` : ''}
-                ${s.isCassette ? '—' : esc(s.notes || '')}
-              </td>
-              <td class="no-print"><button class="btn btn-primary btn-xs" data-edit-center="${s.center.id}" data-edit-date="${s.date}" data-edit-day="${s.day}" data-edit-time="${esc(s.time)}">Edit</button></td>
-            </tr>`;
+          const isSel = state.sel.roster.has(s.key);
+          const trCls = `${isSel?'row-selected ':''}${s.isChanged?'row-revised':s.isSpecial?'row-special':s.isCassette?'row-cassette':isEveningTime(s.time)?'row-evening':''}`;
+          return `<tr class="${trCls}"><td class="chk-col"><input type="checkbox" class="row-cb sel-cb" data-selkey="roster" value="${esc(s.key)}" ${isSel?'checked':''} /></td><td><div><span class="loc-highlight sm">${esc(displayCenterName(s.center))}</span> ${s.isChanged?'<span class="badge badge-rev">REV</span>':''}</div><div class="cell-sub"><span>${esc(fmtDate(s.date,isMonth))} (${esc(displayDayLbl(s.day).slice(0,3))})</span>${s.center.center_type!=='Center'?`<span class="badge badge-neutral">${esc(s.center.center_type)}</span>`:''}</div></td><td>${s.isSpecial?'<span class="badge badge-indigo">SPECIAL</span>':s.isCassette?'<span class="cassette-pill">Cassette</span>':'<span class="badge badge-neutral">Regular</span>'}<div class="cell-sub"><span class="badge ${isEveningTime(s.time)?'badge-indigo':'badge-neutral'}">${esc(s.time)}</span></div></td>${s.isCassette?`<td colspan="3" style="color:#8b5e14;font-weight:600;">📼 ${esc(s.notes||'Audio / Cassette Satsang')}</td>`:`<td>${s.karta?`${esc(displaySewName(s.karta))}${dutyWarnV3(s.karta,s.date,s.time,s.center.id,s.sessionSlot)}`:'—'}</td><td>${s.reader?`${esc(displaySewName(s.reader))}${dutyWarnV3(s.reader,s.date,s.time,s.center.id,s.sessionSlot)}`:'—'}</td><td>${s.pathi?`${esc(displaySewName(s.pathi))}${dutyWarnV3(s.pathi,s.date,s.time,s.center.id,s.sessionSlot)}`:'<span class="unassigned">MISSING</span>'}</td>`}<td style="font-size:11.5px;color:var(--text-muted);max-width:205px;">${s.specialLabel?`<div style="color:#4338ca;font-weight:700;">${esc(s.specialLabel)}</div>`:''}${!s.isCassette&&!s.missing.length?'<span class="badge badge-success">Complete</span> ':''}${!s.isCassette&&s.missing.length?`<span class="badge badge-danger">${esc(s.missing.join('+'))}</span> `:''}${s.isCassette?'':esc(s.notes||'')}</td><td class="no-print"><button class="btn btn-primary btn-xs" data-edit-slot="${esc(s.key)}">Edit</button></td></tr>`;
         }).join('');
     }
 
     async function bulkSetCassette(dateStr, flag) {
-      const day = getDayName(dateStr);
-      const effectiveDay = day === 'Wednesday' ? 'Wednesday' : 'Sunday';
-      const centers = state.centers.filter(c => c.is_active && (effectiveDay !== 'Wednesday' || c.has_wednesday));
-      if (centers.length === 0) { toast('Is date par koi active center nahi hai.', 'warning'); return; }
-      const noteText = flag ? (effectiveDay === 'Wednesday' ? state.settings.audio_note_wed : state.settings.audio_note_sun) : '';
-      if (!confirm(flag ? `${fmtDateWithDay(dateStr)} ke sabhi ${centers.length} centers ko Cassette mark karein?` : `${fmtDateWithDay(dateStr)} se Cassette mark hatayein?`)) return;
+      const day = getDayName(dateStr), eff = day==='Wednesday'?'Wednesday':'Sunday';
+      const centers = state.centers.filter(c=>c.is_active && (eff!=='Wednesday'||c.has_wednesday));
+      if (!centers.length) { toast('No active locations on this date.', 'warning'); return; }
+      if (!confirm(flag ? `Mark all ${centers.length} locations on ${fmtDateWithDay(dateStr)} as Cassette?` : `Clear Cassette on ${fmtDateWithDay(dateStr)}?`)) return;
+      const note = flag ? (eff==='Wednesday'?state.settings.audio_note_wed:state.settings.audio_note_sun) : '';
+      const onConf = state.v3Ready ? 'center_id,satsang_date,session_slot' : 'center_id,satsang_date';
       setLoading(true);
       try {
         const payloads = centers.map(c => {
-          const prev = state.rosterMap.get(`${c.id}|${dateStr}`);
-          return {
-            center_id: c.id, satsang_date: dateStr, day_type: effectiveDay,
-            satsang_time: effectiveDay === 'Wednesday' ? (c.wednesday_time || '09:00 AM') : (c.sunday_time || '09:30 AM'),
-            is_cassette: flag, karta: flag ? '' : (prev?.karta || ''), reader: flag ? '' : (prev?.reader || ''),
-            pathi: flag ? '' : (prev?.pathi || ''), notes: flag ? noteText : '', updated_at: new Date().toISOString()
-          };
+          const p = { center_id: c.id, satsang_date: dateStr, day_type: eff, satsang_time: eff==='Wednesday'?(c.wednesday_time||'09:00 AM'):(c.sunday_time||'09:30 AM'), is_cassette: flag, karta:'', reader:'', pathi:'', notes: note, updated_at: new Date().toISOString() };
+          if (state.v3Ready) { p.session_slot = 'Regular'; p.is_special = false; p.special_label = ''; }
+          return p;
         });
-        const { data, error } = await sb.from('roster').upsert(payloads, { onConflict: 'center_id,satsang_date' }).select();
-        if (error) throw error;
-        state.roster = state.roster.filter(r => r.satsang_date !== dateStr).concat(data || []);
-        rebuildIndexes();
-        renderAll();
-        toast(flag ? 'Cassette Week set ho gaya!' : 'Cassette mark hata diya gaya.');
-      } catch (err) { toast('Error: ' + err.message, 'error'); }
-      finally { setLoading(false); }
+        const { error } = await sb.from('roster').upsert(payloads, { onConflict: onConf }); if (error) throw error;
+        await ensureRosterMonthLoaded(dateStr.slice(0,7), true); renderAll(); toast(flag?'Cassette Week saved!':'Cassette cleared.');
+      } catch (err) { toast('Error: ' + err.message, 'error'); } finally { setLoading(false); }
     }
 
+    function openRosterModalFromSlot(slotKey) {
+      const [cid, ds, slot] = slotKey.split('|');
+      const rec = state.rosterMap.get(slotKey) || state.rosterMap.get(`${cid}|${ds}`);
+      const center = state.centerById.get(Number(cid)); if (!center) return;
+      const d = getDayName(ds), defT = rec?.satsang_time || (d==='Wednesday'?(center.wednesday_time||'09:00 AM'):(center.sunday_time||'09:30 AM'));
+      openRosterEditor({ rosterId: rec?.id||null, centerId: center.id, date: ds, time: defT, sessionSlot: slot||'Regular', isSpecial: !!rec?.is_special||slot==='Special'||(d!=='Sunday'&&d!=='Wednesday'), specialLabel: rec?.special_label||'', isCassette: !!rec?.is_cassette, karta: rec?.karta||'', reader: rec?.reader||'', pathi: rec?.pathi||'', notes: rec?.notes||'' });
+    }
+    function openNewSpecialModal(prefDate = '') {
+      if (!state.centers.length) { toast('Add centers first.', 'warning'); return; }
+      openRosterEditor({ rosterId: null, centerId: state.centers[0].id, date: prefDate||$('roster-date').value||getTodayIST(), time: '04:00 PM', sessionSlot: state.v3Ready?'Special':'Regular', isSpecial: true, specialLabel: 'Outstation Karta Visit', isCassette: false, karta: '', reader: '', pathi: '', notes: '' });
+    }
     function openRosterModal(centerId, dateStr, dayType, timeStr) {
-      const center = state.centers.find(c => c.id === Number(centerId));
-      if (!center) return;
-      const rec = state.rosterMap.get(`${center.id}|${dateStr}`) || null;
-      state.originalSlot = {
-        karta: rec?.karta?.trim() || '', reader: rec?.reader?.trim() || '', pathi: rec?.pathi?.trim() || '',
-        rosterId: rec?.id || null, centerName: center.name
-      };
-      $('mr-title').textContent = center.name;
-      $('mr-subtitle').textContent = `${fmtDateWithDay(dateStr)} • ${center.center_type}`;
-      $('mr-center-id').value = center.id;
-      $('mr-date').value = dateStr;
-      $('mr-day-type').value = dayType === 'Wednesday' ? 'Wednesday' : 'Sunday';
-      $('mr-time').value = rec?.satsang_time || timeStr || (dayType === 'Wednesday' ? '09:00 AM' : '09:30 AM');
-      $('mr-cassette').checked = !!rec?.is_cassette;
-      $('mr-karta').value = rec?.karta || '';
-      $('mr-reader').value = rec?.reader || '';
-      $('mr-pathi').value = rec?.pathi || '';
-      $('mr-notes').value = rec?.notes || '';
-      $('mr-log-sub').checked = false;
-      $('mr-sub-reason').value = '';
-      $('mr-sub-option').classList.toggle('hidden', !(state.originalSlot.karta || state.originalSlot.reader || state.originalSlot.pathi));
-      $('mr-duty-fields').classList.toggle('hidden', $('mr-cassette').checked);
-      refreshRosterInputWarnings();
-      openModal('modal-roster');
+      openRosterModalFromSlot(`${centerId}|${dateStr}|Regular`);
     }
-
+    function openRosterEditor(opts) {
+      const mcSel = $('mr-center-select');
+      if (mcSel && (!mcSel.options.length)) populateDatalistsAndFilterOptions();
+      $('mr-roster-id').value = opts.rosterId||''; $('mr-center-id').value = opts.centerId||'';
+      $('mr-orig-slot').value = opts.sessionSlot||'Regular'; mcSel.value = opts.centerId||'';
+      $('mr-date').value = opts.date||getTodayIST(); setTimePicker('mr', opts.time||'09:30 AM');
+      $('mr-session-type').value = opts.isSpecial?'Special':'Regular';
+      $('mr-special-label').value = opts.specialLabel||''; $('mr-special-wrap').classList.toggle('hidden', !opts.isSpecial);
+      $('mr-cassette').checked = !!opts.isCassette; $('mr-duty-fields').classList.toggle('hidden', !!opts.isCassette);
+      $('mr-karta').value = opts.karta||''; $('mr-reader').value = opts.reader||''; $('mr-pathi').value = opts.pathi||''; $('mr-notes').value = opts.notes||'';
+      $('mr-log-sub').checked = false; $('mr-sub-reason').value = '';
+      $('mr-delete-slot').classList.toggle('hidden', !opts.rosterId);
+      const cn = displayCenterName(state.centerById.get(Number(opts.centerId))||'');
+      $('mr-title').textContent = opts.isSpecial ? 'Special / Extra Satsang' : `Edit Duty — ${cn}`;
+      $('mr-subtitle').textContent = opts.isSpecial ? 'Any Day (Mon–Sun) • Morning (AM) or Evening (PM)' : fmtDateWithDay(opts.date);
+      state.originalSlot = { karta: opts.karta, reader: opts.reader, pathi: opts.pathi, centerName: state.centerById.get(Number(opts.centerId))?.name||'' };
+      $('mr-sub-option').classList.toggle('hidden', !(opts.karta||opts.reader||opts.pathi));
+      updateMrDayHint(); refreshRosterInputWarnings(); openModal('modal-roster');
+    }
+    function updateMrDayHint() {
+      const ds = $('mr-date').value; if (!ds) return;
+      const d = getDayName(ds), oth = d!=='Sunday'&&d!=='Wednesday';
+      $('mr-day-badge').textContent = oth ? `${d} (Other / Special Day)` : d;
+      $('mr-day-badge').style.color = oth ? '#4338ca' : 'var(--text-subtle)';
+    }
     function refreshRosterInputWarnings() {
-      const dateStr = $('mr-date').value;
-      const cId = Number($('mr-center-id').value);
-      const checkField = (inputId, warnId) => {
-        const val = $(inputId).value.trim();
-        const box = $(warnId);
-        if (!val) { box.innerHTML = ''; return; }
-        const msgs = [];
-        if (isOnLeave(val, dateStr)) msgs.push(`⚠ Leave: Is date (${fmtDate(dateStr)}) par Leave par hain!`);
-        const dbl = getDoubleBookings(val, dateStr, cId);
-        if (dbl.length > 0) msgs.push(`⛔ Double-Booking: Already assigned on ${fmtDate(dateStr)} at ${dbl.map(x => `${x.centerName} (${x.role})`).join(', ')}`);
+      const ds = $('mr-date').value, cId = Number($('mr-center-select').value), timeStr = getTimePicker('mr');
+      const slot = $('mr-session-type').value==='Special' && state.v3Ready ? 'Special' : 'Regular';
+      const checkF = (inId, wId) => {
+        const val = $(inId).value.trim(), box = $(wId); if (!val) { box.innerHTML = ''; return; }
+        const parts = [];
+        if (isOnLeave(val, ds)) parts.push(`<div class="inline-warn">⚠ On Leave on ${esc(fmtDate(ds))}!</div>`);
+        const { conflicts, otherPeriod } = checkSameDayBookings(val, ds, timeStr, cId, slot);
+        if (conflicts.length) parts.push(`<div class="inline-warn">⛔ Conflict (${getTimePeriod(timeStr)}): Already at ${esc(conflicts.map(x=>displayCenterName(x.centerName)+' ('+x.time+')').join(', '))}</div>`);
+        else if (otherPeriod.length) parts.push(`<div class="inline-info">ℹ AM+PM OK: Also at ${esc(otherPeriod.map(x=>displayCenterName(x.centerName)+' ('+x.time+')').join(', '))}</div>`);
         const al = getAlertForName(val);
-        if (al && ['Expired', 'Due Soon (1 Month)', 'Re-recording Needed'].includes(al.alert_status)) {
-          msgs.push(`🎙 Recording: ${al.alert_status}${al.approval_valid_till ? ` (Valid till ${fmtDate(al.approval_valid_till, true)})` : ''}`);
-        }
-        box.innerHTML = msgs.length > 0 ? msgs.map(m => `<div class="inline-warn">${esc(m)}</div>`).join('') : `<div class="inline-ok">✓ Available on ${esc(fmtDate(dateStr))}</div>`;
+        if (al && ['Expired','Due Soon (1 Month)','Re-recording Needed'].includes(al.alert_status)) parts.push(`<div class="inline-warn">🎙 Recording: ${esc(al.alert_status)}</div>`);
+        box.innerHTML = parts.length ? parts.join('') : `<div class="inline-ok">✓ Available (${esc(timeStr)})</div>`;
       };
-      checkField('mr-karta', 'mr-karta-warn');
-      checkField('mr-reader', 'mr-reader-warn');
-      checkField('mr-pathi', 'mr-pathi-warn');
+      checkF('mr-karta','mr-karta-warn'); checkF('mr-reader','mr-reader-warn'); checkF('mr-pathi','mr-pathi-warn');
     }
-
     async function saveRosterModal(e) {
       e.preventDefault();
-      const center_id = Number($('mr-center-id').value);
-      const satsang_date = $('mr-date').value;
-      const day_type = $('mr-day-type').value;
-      const satsang_time = $('mr-time').value.trim() || (day_type === 'Wednesday' ? '09:00 AM' : '09:30 AM');
-      const is_cassette = $('mr-cassette').checked;
-      const karta = is_cassette ? '' : $('mr-karta').value.trim();
-      const reader = is_cassette ? '' : $('mr-reader').value.trim();
-      const pathi = is_cassette ? '' : $('mr-pathi').value.trim();
-      const notes = $('mr-notes').value.trim();
-
+      const center_id = Number($('mr-center-select').value), satsang_date = $('mr-date').value, day_type = getDayName(satsang_date);
+      const satsang_time = getTimePicker('mr'), is_special = $('mr-session-type').value==='Special';
+      const session_slot = is_special && state.v3Ready ? 'Special' : 'Regular', is_cassette = $('mr-cassette').checked;
+      const karta = is_cassette?'':$('mr-karta').value.trim(), reader = is_cassette?'':$('mr-reader').value.trim(), pathi = is_cassette?'':$('mr-pathi').value.trim();
+      const notes = $('mr-notes').value.trim(), special_label = is_special ? $('mr-special-label').value.trim() : '';
+      const payload = { center_id, satsang_date, day_type: (day_type==='Sunday'||day_type==='Wednesday')?day_type:'Sunday', satsang_time, is_cassette, karta, reader, pathi, notes, updated_at: new Date().toISOString() };
+      if (state.v3Ready) { payload.day_type = day_type; payload.is_special = is_special; payload.session_slot = session_slot; payload.special_label = special_label; }
+      const onConf = state.v3Ready ? 'center_id,satsang_date,session_slot' : 'center_id,satsang_date';
       setLoading(true);
       try {
-        const { data, error } = await sb.from('roster').upsert({
-          center_id, satsang_date, day_type, satsang_time, is_cassette, karta, reader, pathi, notes, updated_at: new Date().toISOString()
-        }, { onConflict: 'center_id,satsang_date' }).select().single();
-        if (error) throw error;
-
+        let res = await sb.from('roster').upsert(payload, { onConflict: onConf }).select().single();
+        if (res.error && /check constraint|day_type/i.test(res.error.message||'')) {
+          payload.day_type = 'Sunday'; if (!payload.notes.includes(day_type)) payload.notes = `[${day_type}] ` + payload.notes;
+          res = await sb.from('roster').upsert(payload, { onConflict: onConf }).select().single();
+        }
+        if (res.error) throw res.error;
         if ($('mr-log-sub').checked && state.originalSlot && !is_cassette) {
-          const reason = $('mr-sub-reason').value.trim();
-          const changes = [];
-          if (state.originalSlot.karta && state.originalSlot.karta !== karta) changes.push({ role: 'Karta', original_name: state.originalSlot.karta, substitute_name: karta || '—' });
-          if (state.originalSlot.reader && state.originalSlot.reader !== reader) changes.push({ role: 'Reader', original_name: state.originalSlot.reader, substitute_name: reader || '—' });
-          if (state.originalSlot.pathi && state.originalSlot.pathi !== pathi) changes.push({ role: 'Pathi', original_name: state.originalSlot.pathi, substitute_name: pathi || '—' });
-          if (changes.length > 0) {
-            const subRes = await sb.from('substitutions').insert(changes.map(ch => ({
-              roster_id: data.id, center_name: state.originalSlot.centerName, satsang_date, role: ch.role,
-              original_name: ch.original_name, substitute_name: ch.substitute_name, reason
-            }))).select();
-            if (!subRes.error && subRes.data) state.substitutions.unshift(...subRes.data);
+          const reason = $('mr-sub-reason').value.trim(), changes = [];
+          if (state.originalSlot.karta && state.originalSlot.karta!==karta) changes.push({ role:'Karta', original_name:state.originalSlot.karta, substitute_name:karta||'—' });
+          if (state.originalSlot.reader && state.originalSlot.reader!==reader) changes.push({ role:'Reader', original_name:state.originalSlot.reader, substitute_name:reader||'—' });
+          if (state.originalSlot.pathi && state.originalSlot.pathi!==pathi) changes.push({ role:'Pathi', original_name:state.originalSlot.pathi, substitute_name:pathi||'—' });
+          if (changes.length) {
+            await sb.from('substitutions').insert(changes.map(ch => ({ roster_id: res.data.id, center_name: state.centerById.get(center_id)?.name||state.originalSlot.centerName, satsang_date, ...ch, reason })));
+            const sr = await sb.from('substitutions').select('*').order('satsang_date',{ascending:false}).order('id',{ascending:false});
+            if (!sr.error) state.substitutions = sr.data||[];
           }
         }
-        state.roster = state.roster.filter(r => !(r.center_id === center_id && r.satsang_date === satsang_date)).concat(data);
-        rebuildIndexes();
-        closeModal('modal-roster');
-        renderAll();
-        toast('Duty save ho gayi!');
-      } catch (err) { toast('Save error: ' + err.message, 'error'); }
-      finally { setLoading(false); }
+        await ensureRosterMonthLoaded(satsang_date.slice(0,7), true);
+        closeModal('modal-roster'); renderAll(); toast(is_special ? 'Special Satsang saved!' : 'Duty saved!');
+      } catch (err) { toast('Save error: ' + err.message, 'error'); } finally { setLoading(false); }
     }
 
     // ========= FREE SEWADARS TAB =========
     function renderFreeTab() {
       const isMonth = state.freeScope === 'month';
-      $('free-date').classList.toggle('hidden', isMonth);
-      $('free-month').classList.toggle('hidden', !isMonth);
-      $('free-day-filter').classList.toggle('hidden', !isMonth);
+      $('free-date').classList.toggle('hidden', isMonth); $('free-month').classList.toggle('hidden', !isMonth); $('free-day-filter').classList.toggle('hidden', !isMonth);
       document.querySelectorAll('#free-scope-tabs .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.fscope === state.freeScope));
-
-      const fDate = $('free-date').value || getNextWeekday(0);
-      if (!$('free-date').value) $('free-date').value = fDate;
-      const fMonth = $('free-month').value || fDate.slice(0, 7);
-      if (!$('free-month').value) $('free-month').value = fMonth;
-
-      const dayFilter = $('free-day-filter').value;
-      const rangeStart = isMonth ? getMonthRange(fMonth).start : fDate;
-      const rangeEnd = isMonth ? getMonthRange(fMonth).end : fDate;
-
-      const cNameById = new Map(state.centers.map(c => [c.id, c.name]));
-      const dutiesMap = new Map();
+      const fDate = $('free-date').value || getNextWeekday(0); if (!$('free-date').value) $('free-date').value = fDate;
+      const fMonth = $('free-month').value || fDate.slice(0,7); if (!$('free-month').value) $('free-month').value = fMonth;
+      const dayF = $('free-day-filter').value, rs = isMonth ? getMonthRange(fMonth).start : fDate, re_ = isMonth ? getMonthRange(fMonth).end : fDate;
+      const dMap = new Map();
       for (const r of state.roster) {
-        if (r.is_cassette) continue;
-        if (r.satsang_date < rangeStart || r.satsang_date > rangeEnd) continue;
-        if (isMonth && dayFilter !== 'all' && r.day_type !== dayFilter) continue;
-        const cname = cNameById.get(r.center_id) || '';
-        const pushDuty = (nm, role) => {
-          const k = (nm || '').trim().toLowerCase();
-          if (!k) return;
-          if (!dutiesMap.has(k)) dutiesMap.set(k, []);
-          dutiesMap.get(k).push({ date: r.satsang_date, center: cname, role });
-        };
-        pushDuty(r.karta, 'Karta');
-        pushDuty(r.reader, 'Reader');
-        pushDuty(r.pathi, 'Pathi');
+        if (r.is_cassette || r.satsang_date < rs || r.satsang_date > re_) continue;
+        if (isMonth && dayF!=='all' && r.day_type!==dayF) continue;
+        const cname = displayCenterName(state.centerById.get(r.center_id)?.name || '');
+        const pushD = (nm, role) => { const k = (nm||'').trim().toLowerCase(); if (!k) return; if (!dMap.has(k)) dMap.set(k, []); dMap.get(k).push({ date: r.satsang_date, time: r.satsang_time, center: cname, role }); };
+        pushD(r.karta,'Karta'); pushD(r.reader,'Reader'); pushD(r.pathi,'Pathi');
       }
-
-      let activeSew = state.sewadars.filter(s => s.is_active).map(s => {
-        const list = (dutiesMap.get(s.name.trim().toLowerCase()) || []).sort((a, b) => a.date.localeCompare(b.date));
-        const onLeave = isMonth ? isOnLeaveInRange(s.name, rangeStart, rangeEnd) : isOnLeave(s.name, fDate);
-        const al = state.alertById.get(s.id) || { alert_status: s.recording_status || 'Not Recorded' };
-        return { s, duties: list, count: list.length, onLeave, al };
+      let list = state.sewadars.filter(s => s.is_active).map(s => {
+        const d = (dMap.get(s.name.trim().toLowerCase()) || dMap.get((s.name_en||'').trim().toLowerCase()) || dMap.get((s.name_hi||'').trim().toLowerCase()) || []).sort((a,b)=>a.date.localeCompare(b.date));
+        return { s, duties: d, count: d.length, onLeave: isMonth ? isOnLeaveInRange(s.name,rs,re_) : isOnLeave(s.name,fDate), al: state.alertById.get(s.id) || { alert_status: s.recording_status||'Not Recorded' } };
       });
-
-      const totalAct = activeSew.length;
-      const freeAll = activeSew.filter(x => x.count === 0).length;
-      const freeAvail = activeSew.filter(x => x.count === 0 && !x.onLeave).length;
-      const assignedAll = activeSew.filter(x => x.count > 0).length;
-      $('nav-count-free').textContent = freeAvail;
-
-      $('free-summary').innerHTML = `
-        <div class="mini-stat"><strong>${isMonth ? esc(getMonthLabel(fMonth, 'en')) : esc(fmtDate(fDate, true))}</strong> Scope</div>
-        <div class="mini-stat"><strong>${totalAct}</strong> Active Sewadars</div>
-        <div class="mini-stat" style="color:var(--success);"><strong>${freeAvail}</strong> Free (Not on Leave)</div>
-        <div class="mini-stat" style="color:var(--warning);"><strong>${freeAll - freeAvail}</strong> Free (On Leave)</div>
-        <div class="mini-stat" style="color:var(--info);"><strong>${assignedAll}</strong> Assigned (1+ Duty)</div>
-      `;
-
-      const onlyZero = $('free-only-zero').checked;
-      const hideLeave = $('free-hide-leave').checked;
-      const roleF = $('free-role-filter').value;
-      const centerF = $('free-center-filter').value;
-      const recF = $('free-rec-filter').value;
-      const q = $('free-search').value.trim().toLowerCase();
-
-      if (onlyZero) activeSew = activeSew.filter(x => x.count === 0);
-      if (hideLeave) activeSew = activeSew.filter(x => !x.onLeave);
-      if (roleF === 'Karta') activeSew = activeSew.filter(x => x.s.is_karta);
-      if (roleF === 'Reader') activeSew = activeSew.filter(x => x.s.is_reader);
-      if (roleF === 'Pathi') activeSew = activeSew.filter(x => x.s.is_pathi);
-      if (centerF !== 'all') activeSew = activeSew.filter(x => (x.s.home_center || '').trim() === centerF);
-      if (recF !== 'all') activeSew = activeSew.filter(x => x.al.alert_status === recF);
-      if (q) activeSew = activeSew.filter(x => [x.s.name, x.s.name_en, x.s.home_center, x.s.phone].join(' ').toLowerCase().includes(q));
-
-      activeSew.sort((a, b) => a.count - b.count || (a.s.home_center || '').localeCompare(b.s.home_center || '', 'hi') || a.s.name.localeCompare(b.s.name, 'hi'));
-      state.lastFiltered.free = activeSew;
-      $('free-count-pill').textContent = `${activeSew.length} sewadars`;
-
-      $('free-table-body').innerHTML = activeSew.length === 0
-        ? `<tr><td colspan="6"><div class="empty-state"><strong>Koi sewadar match nahi hua</strong>Filters adjust karke check karein.</div></td></tr>`
-        : activeSew.map(x => {
-          const roles = [x.s.is_karta && 'Karta', x.s.is_reader && 'Reader', x.s.is_pathi && 'Pathi'].filter(Boolean);
-          const datesTxt = x.count === 0
-            ? `<span class="badge badge-success">FREE — Available</span>`
-            : x.duties.map(d => `${esc(fmtDate(d.date))} (${esc(d.center)})`).join(', ');
-          return `
-            <tr>
-              <td>
-                <div class="cell-main">${esc(x.s.name)}</div>
-                ${x.s.name_en || x.s.phone ? `<div class="cell-sub">${esc(x.s.name_en || '')}${x.s.phone ? ' • 📞 ' + esc(x.s.phone) : ''}</div>` : ''}
-              </td>
-              <td>${esc(x.s.home_center || '—')}</td>
-              <td>${roles.map(r => `<span class="badge badge-primary">${r}</span>`).join(' ') || '—'}</td>
-              <td><span class="badge ${x.count === 0 ? 'badge-success' : 'badge-info'}">${x.count} ${x.count === 1 ? 'duty' : 'duties'}</span></td>
-              <td style="font-size:12px;">${datesTxt}</td>
-              <td>${x.onLeave ? `<span class="badge badge-danger" style="margin-right:4px;">On Leave</span>` : ''}${renderAlertStatusBadge(x.al.alert_status, x.al.days_left)}</td>
-            </tr>`;
-        }).join('');
+      const freeAll = list.filter(x=>x.count===0).length, freeAv = list.filter(x=>x.count===0&&!x.onLeave).length;
+      $('nav-count-free').textContent = freeAv;
+      $('free-summary').innerHTML = `<div class="mini-stat"><strong>${esc(isMonth?getMonthLabel(fMonth):fmtDate(fDate,true))}</strong> Scope</div><div class="mini-stat"><strong>${list.length}</strong> Active</div><div class="mini-stat" style="color:var(--success);"><strong>${freeAv}</strong> Free</div><div class="mini-stat" style="color:var(--warning);"><strong>${freeAll-freeAv}</strong> Free (Leave)</div><div class="mini-stat" style="color:var(--info);"><strong>${list.length-freeAll}</strong> Assigned</div>`;
+      if ($('free-only-zero').checked) list = list.filter(x=>x.count===0);
+      if ($('free-hide-leave').checked) list = list.filter(x=>!x.onLeave);
+      const rf=$('free-role-filter').value, cf=$('free-center-filter').value, recF=$('free-rec-filter').value, q=$('free-search').value.trim().toLowerCase();
+      if (rf==='Karta') list = list.filter(x=>x.s.is_karta); if (rf==='Reader') list = list.filter(x=>x.s.is_reader); if (rf==='Pathi') list = list.filter(x=>x.s.is_pathi);
+      if (cf!=='all') list = list.filter(x=>(x.s.home_center||'').trim()===cf);
+      if (recF!=='all') list = list.filter(x=>x.al.alert_status===recF);
+      if (q) list = list.filter(x=>[x.s.name,x.s.name_en,x.s.name_hi,x.s.home_center,x.s.phone].join(' ').toLowerCase().includes(q));
+      list.sort((a,b) => a.count-b.count || (a.s.home_center||'').localeCompare(b.s.home_center||'') || getRoleRank(a.s)-getRoleRank(b.s) || a.s.name.localeCompare(b.s.name));
+      state.lastFiltered.free = list; $('free-count-pill').textContent = `${list.length} sewadars`;
+      $('sel-all-free').checked = list.length>0 && list.every(x=>state.sel.free.has(x.s.id)); updateBulkBar('free');
+      $('free-table-body').innerHTML = !list.length ? `<tr><td colspan="7"><div class="empty-state"><strong>No matching sewadars</strong></div></td></tr>` : list.map(x => {
+        const isSel = state.sel.free.has(x.s.id);
+        return `<tr class="${isSel?'row-selected':''}"><td class="chk-col"><input type="checkbox" class="row-cb sel-cb" data-selkey="free" value="${x.s.id}" ${isSel?'checked':''} /></td><td><div class="cell-main">${esc(displaySewName(x.s))}</div>${x.s.phone?`<div class="cell-sub">📞 ${esc(x.s.phone)}</div>`:''}</td><td><span class="loc-highlight sm">${esc(displayCenterName(x.s.home_center||'—'))}</span></td><td>${getRoleBadgesHtml(x.s)}</td><td><span class="badge ${x.count===0?'badge-success':'badge-info'}">${x.count} ${x.count===1?'duty':'duties'}</span></td><td style="font-size:12px;">${x.count===0?'<span class="badge badge-success">FREE</span>':x.duties.map(d=>`${esc(fmtDate(d.date))} (${esc(d.center)} ${esc(d.time||'')})`).join(', ')}</td><td>${x.onLeave?'<span class="badge badge-danger" style="margin-right:3px;">Leave</span>':''}${renderAlertStatusBadge(x.al.alert_status,x.al.days_left)}</td></tr>`;
+      }).join('');
     }
 
     // ========= CENTERS TAB =========
     function renderCentersTab() {
-      const total = state.centers.length;
-      const cCenter = state.centers.filter(c => c.center_type === 'Center').length;
-      const cSub = state.centers.filter(c => c.center_type === 'Sub-Center').length;
-      const cPoint = state.centers.filter(c => c.center_type === 'Satsang Point').length;
-      const cWed = state.centers.filter(c => c.has_wednesday && c.is_active).length;
-
-      $('centers-summary').innerHTML = `
-        <div class="mini-stat"><strong>${total}</strong> Total</div>
-        <div class="mini-stat"><strong>${cCenter}</strong> Centers</div>
-        <div class="mini-stat"><strong>${cSub}</strong> Sub-Center</div>
-        <div class="mini-stat"><strong>${cPoint}</strong> Satsang Points</div>
-        <div class="mini-stat"><strong>${cWed}</strong> Wednesday Active</div>
-      `;
-
+      $('centers-summary').innerHTML = `<div class="mini-stat"><strong>${state.centers.length}</strong> Total</div><div class="mini-stat"><strong>${state.centers.filter(c=>c.center_type==='Center').length}</strong> Centers</div><div class="mini-stat"><strong>${state.centers.filter(c=>c.center_type==='Sub-Center').length}</strong> Sub-Center</div><div class="mini-stat"><strong>${state.centers.filter(c=>c.center_type==='Satsang Point').length}</strong> Points</div><div class="mini-stat"><strong>${state.centers.filter(c=>c.has_wednesday&&c.is_active).length}</strong> Wed Active</div>`;
       let list = state.centers;
-      if (state.centerTypeFilter !== 'all') list = list.filter(c => c.center_type === state.centerTypeFilter);
-      const wedF = $('centers-wed-filter').value;
-      const actF = $('centers-active-filter').value;
-      const q = $('centers-search').value.trim().toLowerCase();
-      if (wedF === 'on') list = list.filter(c => c.has_wednesday);
-      if (wedF === 'off') list = list.filter(c => !c.has_wednesday);
-      if (actF === 'active') list = list.filter(c => c.is_active);
-      if (actF === 'inactive') list = list.filter(c => !c.is_active);
-      if (q) list = list.filter(c => [c.name, c.contact_phone || ''].join(' ').toLowerCase().includes(q));
-
-      state.lastFiltered.centers = list;
-      $('centers-count-pill').textContent = `${list.length} rows`;
-
-      $('centers-table-body').innerHTML = list.length === 0
-        ? `<tr><td colspan="8"><div class="empty-state"><strong>Koi location nahi mili</strong></div></td></tr>`
-        : list.map((c, idx) => `
-          <tr>
-            <td style="color:var(--text-subtle);font-weight:600;">${idx + 1}</td>
-            <td class="cell-main">${esc(c.name)}</td>
-            <td><span class="badge ${c.center_type === 'Center' ? 'badge-primary' : c.center_type === 'Sub-Center' ? 'badge-gold' : 'badge-neutral'}">${esc(c.center_type)}</span></td>
-            <td>${esc(c.contact_phone || '—')}</td>
-            <td>${esc(c.sunday_time || '09:30 AM')}</td>
-            <td><button class="btn btn-xs ${c.has_wednesday ? 'btn-soft' : 'btn-outline'}" data-toggle-wed="${c.id}">${c.has_wednesday ? `ON (${esc(c.wednesday_time || '09:00 AM')})` : 'OFF'}</button></td>
-            <td><span class="badge ${c.is_active ? 'badge-success' : 'badge-neutral'}">${c.is_active ? 'Active' : 'Inactive'}</span></td>
-            <td class="no-print"><button class="btn btn-outline btn-xs" data-edit-loc="${c.id}">Edit</button></td>
-          </tr>`).join('');
+      if (state.centerTypeFilter!=='all') list = list.filter(c=>c.center_type===state.centerTypeFilter);
+      const wf=$('centers-wed-filter').value, af=$('centers-active-filter').value, q=$('centers-search').value.trim().toLowerCase();
+      if (wf==='on') list = list.filter(c=>c.has_wednesday); if (wf==='off') list = list.filter(c=>!c.has_wednesday);
+      if (af==='active') list = list.filter(c=>c.is_active); if (af==='inactive') list = list.filter(c=>!c.is_active);
+      if (q) list = list.filter(c=>[c.name,c.name_hi,c.short_code,c.contact_phone].join(' ').toLowerCase().includes(q));
+      state.lastFiltered.centers = list; $('centers-count-pill').textContent = `${list.length} rows`;
+      $('sel-all-centers').checked = list.length>0 && list.every(c=>state.sel.centers.has(c.id)); updateBulkBar('centers');
+      $('centers-table-body').innerHTML = !list.length ? `<tr><td colspan="10"><div class="empty-state"><strong>No locations found</strong></div></td></tr>` : list.map((c,i) => {
+        const isSel = state.sel.centers.has(c.id);
+        return `<tr class="${isSel?'row-selected':''}"><td class="chk-col"><input type="checkbox" class="row-cb sel-cb" data-selkey="centers" value="${c.id}" ${isSel?'checked':''} /></td><td style="color:var(--text-subtle);font-weight:600;">${i+1}</td><td><span class="loc-highlight">${esc(displayCenterName(c))}</span>${state.settings.lang==='en'&&c.name_hi?`<div class="cell-sub">${esc(c.name_hi)}</div>`:''}</td><td><span class="badge badge-neutral">${esc(c.short_code||'—')}</span></td><td><span class="badge ${c.center_type==='Center'?'badge-primary':c.center_type==='Sub-Center'?'badge-gold':'badge-neutral'}">${esc(c.center_type)}</span></td><td>${esc(c.contact_phone||'—')}</td><td>${esc(c.sunday_time||'09:30 AM')}</td><td><button class="btn btn-xs ${c.has_wednesday?'btn-soft':'btn-outline'}" data-toggle-wed="${c.id}">${c.has_wednesday?`ON (${esc(c.wednesday_time||'09:00 AM')})`:'OFF'}</button></td><td><span class="badge ${c.is_active?'badge-success':'badge-neutral'}">${c.is_active?'Active':'Inactive'}</span></td><td class="no-print"><button class="btn btn-outline btn-xs" data-edit-loc="${c.id}">Edit</button></td></tr>`;
+      }).join('');
     }
-
     function openCenterModal(locId = null) {
-      const c = locId ? state.centers.find(x => x.id === Number(locId)) : null;
-      $('mc-title').textContent = c ? 'Edit Location' : 'Add Location';
-      $('mc-id').value = c?.id || '';
-      $('mc-name').value = c?.name || '';
-      $('mc-type').value = c?.center_type || 'Center';
-      $('mc-phone').value = c?.contact_phone || '';
-      $('mc-sun-time').value = c?.sunday_time || '09:30 AM';
-      $('mc-wed-time').value = c?.wednesday_time || '09:00 AM';
-      $('mc-has-wed').checked = !!c?.has_wednesday;
-      $('mc-active').checked = c ? !!c.is_active : true;
-      $('mc-wed-time-wrap').classList.toggle('hidden', !c?.has_wednesday);
-      $('mc-delete-btn').classList.toggle('hidden', !c);
+      const c = locId ? state.centerById.get(Number(locId)) : null;
+      $('mc-title').textContent = c ? 'Edit Location' : 'Add Location'; $('mc-id').value = c?.id||'';
+      $('mc-name').value = c?.name||''; $('mc-name-hi').value = c?.name_hi||(c?(CENTER_EN_TO_HI[c.name.toUpperCase()]||''):'');
+      $('mc-code').value = c?.short_code||''; $('mc-type').value = c?.center_type||'Center'; $('mc-phone').value = c?.contact_phone||'';
+      setTimePicker('mcs', c?.sunday_time||'09:30 AM'); setTimePicker('mcw', c?.wednesday_time||'09:00 AM');
+      $('mc-has-wed').checked = !!c?.has_wednesday; $('mc-active').checked = c?!!c.is_active:true;
+      $('mc-wed-time-wrap').classList.toggle('hidden', !c?.has_wednesday); $('mc-delete-btn').classList.toggle('hidden', !c);
       openModal('modal-center');
     }
-
     async function saveCenter(e) {
-      e.preventDefault();
-      const id = $('mc-id').value;
-      const payload = {
-        name: $('mc-name').value.trim(), center_type: $('mc-type').value,
-        sunday_time: $('mc-sun-time').value.trim() || '09:30 AM', wednesday_time: $('mc-wed-time').value.trim() || '09:00 AM',
-        has_wednesday: $('mc-has-wed').checked, is_active: $('mc-active').checked
-      };
-      if (state.v2Ready || (state.centers[0] && 'contact_phone' in state.centers[0])) payload.contact_phone = $('mc-phone').value.trim();
+      e.preventDefault(); const id = $('mc-id').value;
+      const p = { name: $('mc-name').value.trim(), center_type: $('mc-type').value, sunday_time: getTimePicker('mcs'), wednesday_time: getTimePicker('mcw'), has_wednesday: $('mc-has-wed').checked, is_active: $('mc-active').checked };
+      if (state.v3Ready || (state.centers[0] && 'contact_phone' in state.centers[0])) p.contact_phone = $('mc-phone').value.trim();
+      if (state.v3Ready) { p.name_hi = $('mc-name-hi').value.trim(); p.short_code = $('mc-code').value.trim().toUpperCase(); }
       setLoading(true);
-      try {
-        const res = id ? await sb.from('centers').update(payload).eq('id', Number(id)) : await sb.from('centers').insert(payload);
-        if (res.error) throw res.error;
-        closeModal('modal-center');
-        await loadAllData();
-        toast(id ? 'Location update ho gayi!' : 'Location add ho gayi!');
-      } catch (err) { toast('Error: ' + err.message, 'error'); }
-      finally { setLoading(false); }
+      try { const res = id ? await sb.from('centers').update(p).eq('id',Number(id)) : await sb.from('centers').insert(p); if (res.error) throw res.error; closeModal('modal-center'); await loadAllData(); toast(id?'Location updated!':'Location added!'); }
+      catch (err) { toast('Error: ' + err.message, 'error'); } finally { setLoading(false); }
     }
 
-    // ========= SEWADARS & APPROVAL LETTERS TAB =========
+    // ========= SEWADARS (GROUPED SATSANG GHAR-WISE -> KARTA -> READER -> PATHI + COUNTS) =========
     function renderSewadarsTab() {
-      const isLetters = state.sewSub === 'letters';
+      const isGrouped = state.sewSub === 'grouped', isLetters = state.sewSub === 'letters';
       $('sew-pane-directory').classList.toggle('hidden', isLetters);
+      $('sew-pane-grouped-inner').classList.toggle('hidden', !isGrouped);
+      $('sew-pane-flat-wrap').classList.toggle('hidden', isGrouped || isLetters);
       $('sew-pane-letters').classList.toggle('hidden', !isLetters);
       document.querySelectorAll('#sew-subtabs .seg-tab').forEach(b => b.classList.toggle('active', b.dataset.sewsub === state.sewSub));
 
-      const counts = { total: state.sewadars.length, exp: 0, due: 0, pend: 0, valid: 0 };
-      for (const a of state.alerts) {
-        if (a.alert_status === 'Expired' || a.alert_status === 'Re-recording Needed') counts.exp++;
-        if (a.alert_status === 'Due Soon (1 Month)') counts.due++;
-        if (a.alert_status === 'Pending Result') counts.pend++;
-        if (a.alert_status === 'Valid') counts.valid++;
-      }
-      $('sewadars-summary').innerHTML = `
-        <div class="mini-stat"><strong>${counts.total}</strong> Sewadars</div>
-        <div class="mini-stat" style="color:var(--danger);"><strong>${counts.exp}</strong> Expired/Re-Rec</div>
-        <div class="mini-stat" style="color:var(--warning);"><strong>${counts.due}</strong> Due (1M)</div>
-        <div class="mini-stat" style="color:var(--info);"><strong>${counts.pend}</strong> Pending</div>
-        <div class="mini-stat" style="color:var(--success);"><strong>${counts.valid}</strong> Valid</div>
-        <div class="mini-stat"><strong>${state.letters.length}</strong> Letters</div>
-      `;
+      const kLbl = state.settings.lang==='hi'?'सत्संगकर्ता':'Satsang Karta';
+      const rLbl = state.settings.lang==='hi'?'वाचक':'Reader';
+      const pLbl = state.settings.lang==='hi'?'पाठी':'Pathi';
+      const tLbl = state.settings.lang==='hi'?'कुल':'Total';
+      $('sewadars-summary').innerHTML = `<span class="sg-count-pill karta">${kLbl}: ${state.sewadars.filter(s=>s.is_karta).length}</span><span class="sg-count-pill reader">${rLbl}: ${state.sewadars.filter(s=>s.is_reader).length}</span><span class="sg-count-pill pathi">${pLbl}: ${state.sewadars.filter(s=>s.is_pathi).length}</span><span class="sg-count-pill total">${tLbl}: ${state.sewadars.length}</span>`;
 
-      let list = state.sewadars.map(s => ({
-        s, al: state.alertById.get(s.id) || { alert_status: s.recording_status === 'Re-recording Needed' ? 'Re-recording Needed' : 'Not Recorded' }
-      }));
-      if (state.recStatusFilter === 'DueAlerts') list = list.filter(x => ['Expired', 'Due Soon (1 Month)', 'Re-recording Needed'].includes(x.al.alert_status));
-      else if (state.recStatusFilter !== 'all') list = list.filter(x => x.al.alert_status === state.recStatusFilter);
+      let list = state.sewadars.map(s => ({ s, al: state.alertById.get(s.id) || { alert_status: s.recording_status==='Re-recording Needed'?'Re-recording Needed':'Not Recorded' } }));
+      if (state.recStatusFilter==='DueAlerts') list = list.filter(x=>['Expired','Due Soon (1 Month)','Re-recording Needed'].includes(x.al.alert_status));
+      else if (state.recStatusFilter!=='all') list = list.filter(x=>x.al.alert_status===state.recStatusFilter);
+      const rf=$('sew-role-filter').value, cf=$('sew-center-filter').value, lf=$('sew-letter-filter').value, af=$('sew-active-filter').value, vm=$('sew-valid-month').value, q=$('sewadars-search').value.trim().toLowerCase();
+      if (rf==='Karta') list = list.filter(x=>x.s.is_karta); if (rf==='Reader') list = list.filter(x=>x.s.is_reader); if (rf==='Pathi') list = list.filter(x=>x.s.is_pathi);
+      if (cf!=='all') list = list.filter(x=>(x.s.home_center||'').trim()===cf);
+      if (lf==='attached') list = list.filter(x=>!!x.s.last_letter_file_path); if (lf==='missing') list = list.filter(x=>!x.s.last_letter_file_path);
+      if (af==='active') list = list.filter(x=>x.s.is_active); if (af==='inactive') list = list.filter(x=>!x.s.is_active);
+      if (vm) list = list.filter(x=>(x.s.approval_valid_till||'').startsWith(vm));
+      if (q) list = list.filter(x=>[x.s.name,x.s.name_en,x.s.name_hi,x.s.home_center,x.s.phone,x.s.last_sr_no,x.s.last_letter_no].join(' ').toLowerCase().includes(q));
 
-      const roleF = $('sew-role-filter').value;
-      const centerF = $('sew-center-filter').value;
-      const letF = $('sew-letter-filter').value;
-      const actF = $('sew-active-filter').value;
-      const vmF = $('sew-valid-month').value;
-      const q = $('sewadars-search').value.trim().toLowerCase();
+      list.sort((a,b) => (a.s.home_center||'ZZZ').localeCompare(b.s.home_center||'ZZZ') || (getRoleRank(a.s)-getRoleRank(b.s)) || displaySewName(a.s).localeCompare(displaySewName(b.s)));
+      state.lastFiltered.sewadars = list; $('sew-count-pill').textContent = `${list.length} sewadars`;
+      const allChk = list.length>0 && list.every(x=>state.sel.sewadars.has(x.s.id));
+      $('sel-all-sewadars').checked = allChk; $('sel-all-sewadars-flat').checked = allChk;
+      updateBulkBar('sewadars'); updateBulkBar('letters');
 
-      if (roleF === 'Karta') list = list.filter(x => x.s.is_karta);
-      if (roleF === 'Reader') list = list.filter(x => x.s.is_reader);
-      if (roleF === 'Pathi') list = list.filter(x => x.s.is_pathi);
-      if (centerF !== 'all') list = list.filter(x => (x.s.home_center || '').trim() === centerF);
-      if (letF === 'attached') list = list.filter(x => !!x.s.last_letter_file_path);
-      if (letF === 'missing') list = list.filter(x => !x.s.last_letter_file_path);
-      if (actF === 'active') list = list.filter(x => x.s.is_active);
-      if (actF === 'inactive') list = list.filter(x => !x.s.is_active);
-      if (vmF) list = list.filter(x => (x.s.approval_valid_till || '').startsWith(vmF));
-      if (q) list = list.filter(x => [x.s.name, x.s.name_en, x.s.home_center, x.s.phone, x.s.last_sr_no, x.s.last_letter_no].join(' ').toLowerCase().includes(q));
+      const gMap = new Map();
+      for (const item of list) { const k = (item.s.home_center||'').trim()||'UNASSIGNED'; if (!gMap.has(k)) gMap.set(k, []); gMap.get(k).push(item); }
+      const gKeys = Array.from(gMap.keys()).sort((a,b) => (a==='OUTER / GUEST'||a==='UNASSIGNED')?1:(b==='OUTER / GUEST'||b==='UNASSIGNED')?-1:displayCenterName(a).localeCompare(displayCenterName(b)));
+      const groups = gKeys.map(key => { const items = gMap.get(key); return { centerKey: key, centerLabel: displayCenterName(key), items, kCount: items.filter(x=>x.s.is_karta).length, rCount: items.filter(x=>x.s.is_reader).length, pCount: items.filter(x=>x.s.is_pathi).length, total: items.length }; });
+      state.lastFiltered.sewadarGroups = groups;
 
-      state.lastFiltered.sewadars = list;
-      $('sew-count-pill').textContent = `${list.length} rows`;
-
-      $('sewadars-table-body').innerHTML = list.length === 0
-        ? `<tr><td colspan="6"><div class="empty-state"><strong>Koi sewadar match nahi hua</strong></div></td></tr>`
-        : list.map(({ s, al }) => {
-          const roles = [s.is_karta && 'Karta', s.is_reader && 'Reader', s.is_pathi && 'Pathi'].filter(Boolean);
-          const remDate = s.approval_valid_till ? subtractOneMonth(s.approval_valid_till) : '';
-          return `
-            <tr>
-              <td>
-                <div class="cell-main">${esc(s.name)} ${!s.is_active ? `<span class="badge badge-neutral">Inactive</span>` : ''}</div>
-                <div class="cell-sub">
-                  ${s.name_en ? `<span>${esc(s.name_en)}</span>` : ''}
-                  ${roles.map(r => `<span class="badge badge-primary">${r}</span>`).join('')}
-                  ${s.phone ? `<span>📞 ${esc(s.phone)}</span>` : ''}
-                </div>
-              </td>
-              <td>${esc(s.home_center || '—')}</td>
-              <td style="font-size:12px;">
-                ${s.last_sr_no ? `<div><strong>Sr:</strong> ${esc(s.last_sr_no)}</div>` : ''}
-                ${s.last_letter_no ? `<div><strong>No:</strong> ${esc(s.last_letter_no)}</div>` : ''}
-                ${s.last_letter_date ? `<div class="cell-sub">${esc(fmtDate(s.last_letter_date, true))}</div>` : ''}
-                ${s.last_letter_file_path
-                  ? `<button type="button" class="file-pill" style="margin-top:3px;" data-view-file="${esc(s.last_letter_file_path)}" data-file-title="${esc(s.last_letter_file_name || 'Approval Letter')}">📄 View Letter</button>`
-                  : (!s.last_sr_no && !s.last_letter_no ? '—' : `<span class="badge badge-neutral" style="margin-top:2px;">No File</span>`)}
-              </td>
-              <td style="font-size:12px;">
-                <div>Rec: ${esc(fmtDate(s.last_recording_date, true))}</div>
-                <div><strong>Valid: ${s.approval_valid_till ? esc(fmtDate(s.approval_valid_till, true)) : '—'}</strong></div>
-                ${remDate ? `<div class="cell-sub">🔔 1M: ${esc(fmtDate(remDate, true))}</div>` : ''}
-              </td>
-              <td>${renderAlertStatusBadge(al.alert_status, al.days_left)}</td>
-              <td class="no-print">
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button class="btn btn-soft btn-xs" data-open-rec="${s.id}">Letters / Rec</button>
-                  <button class="btn btn-outline btn-xs" data-edit-sew="${s.id}">Edit</button>
-                </div>
-              </td>
-            </tr>`;
+      $('sew-pane-grouped-inner').innerHTML = !groups.length
+        ? `<div class="empty-state"><strong>No sewadars found</strong></div>`
+        : groups.map(g => {
+          const allGS = g.items.length>0 && g.items.every(x=>state.sel.sewadars.has(x.s.id));
+          return `<div class="sg-card"><div class="sg-head"><div class="sg-title-wrap"><input type="checkbox" class="row-cb sel-center-grp" data-center-key="${esc(g.centerKey)}" ${allGS?'checked':''} title="Select all in ${esc(g.centerLabel)}" /><span class="sg-title">${esc(g.centerLabel)}</span></div><span class="badge badge-neutral">${g.total} ${state.settings.lang==='hi'?'सेवादार':'Sewadars'}</span></div><div class="table-wrap"><table><thead><tr><th class="chk-col"></th><th style="width:42px;">#</th><th>Name</th><th>Designation</th><th>Sr / Letter</th><th>Last Rec / Valid Till</th><th>Status</th><th class="no-print">Actions</th></tr></thead><tbody>${g.items.map(({s,al},idx)=>{const isSel=state.sel.sewadars.has(s.id),rem=s.approval_valid_till?subtractOneMonth(s.approval_valid_till):'';return `<tr class="${isSel?'row-selected':''}"><td class="chk-col"><input type="checkbox" class="row-cb sel-cb" data-selkey="sewadars" value="${s.id}" ${isSel?'checked':''} /></td><td style="color:var(--text-subtle);font-weight:700;">${idx+1}</td><td><div class="cell-main">${esc(displaySewName(s))} ${!s.is_active?'<span class="badge badge-neutral">Inactive</span>':''}</div><div class="cell-sub">${s.phone?`📞 ${esc(s.phone)}`:''}</div></td><td>${getRoleBadgesHtml(s)}</td><td style="font-size:11.5px;">${s.last_sr_no?`<div><strong>Sr:</strong> ${esc(s.last_sr_no)}</div>`:''}${s.last_letter_no?`<div>${esc(s.last_letter_no)}</div>`:''}${s.last_letter_file_path?`<button type="button" class="file-pill" data-view-file="${esc(s.last_letter_file_path)}" data-file-title="${esc(s.last_letter_file_name||'Letter')}">📄 View</button>`:(!s.last_sr_no&&!s.last_letter_no?'—':'')}</td><td style="font-size:11.5px;"><div>Rec: ${esc(fmtDate(s.last_recording_date,true))}</div><div><strong>Valid: ${s.approval_valid_till?esc(fmtDate(s.approval_valid_till,true)):'—'}</strong></div>${rem?`<div class="cell-sub">🔔 ${esc(fmtDate(rem,true))}</div>`:''}</td><td>${renderAlertStatusBadge(al.alert_status,al.days_left)}</td><td class="no-print"><div style="display:flex;gap:4px;"><button class="btn btn-soft btn-xs" data-open-rec="${s.id}">Letters</button><button class="btn btn-outline btn-xs" data-edit-sew="${s.id}">Edit</button></div></td></tr>`;}).join('')}</tbody></table></div><div class="sg-foot"><span class="sg-count-pill karta">${kLbl}: ${g.kCount}</span><span class="sg-count-pill reader">${rLbl}: ${g.rCount}</span><span class="sg-count-pill pathi">${pLbl}: ${g.pCount}</span><span class="sg-count-pill total">${tLbl}: ${g.total}</span></div></div>`;
         }).join('');
 
-      // Letters Register pane
-      const lFrom = $('let-from-date').value;
-      const lTo = $('let-to-date').value;
-      const lFile = $('let-file-filter').value;
-      const lq = $('let-search').value.trim().toLowerCase();
-      let lets = state.letters.map(l => ({ l, linked: Array.from(state.letterLinkedSewadars.get(l.id) || []) }));
-      if (lFrom) lets = lets.filter(x => x.l.letter_date && x.l.letter_date >= lFrom);
-      if (lTo) lets = lets.filter(x => x.l.letter_date && x.l.letter_date <= lTo);
-      if (lFile === 'with') lets = lets.filter(x => !!x.l.file_path);
-      if (lFile === 'without') lets = lets.filter(x => !x.l.file_path);
-      if (lq) lets = lets.filter(x => [x.l.sr_no, x.l.letter_no, x.l.subject, x.l.notes, x.linked.join(' ')].join(' ').toLowerCase().includes(lq));
+      $('sewadars-table-body').innerHTML = !list.length ? `<tr><td colspan="7"><div class="empty-state"><strong>No sewadars found</strong></div></td></tr>` : list.map(({s,al}) => {
+        const isSel = state.sel.sewadars.has(s.id), rem = s.approval_valid_till?subtractOneMonth(s.approval_valid_till):'';
+        return `<tr class="${isSel?'row-selected':''}"><td class="chk-col"><input type="checkbox" class="row-cb sel-cb" data-selkey="sewadars" value="${s.id}" ${isSel?'checked':''} /></td><td><div class="cell-main">${esc(displaySewName(s))}</div><div class="cell-sub">${getRoleBadgesHtml(s)}${s.phone?` <span>📞 ${esc(s.phone)}</span>`:''}</div></td><td><span class="loc-highlight sm">${esc(displayCenterName(s.home_center||'—'))}</span></td><td style="font-size:11.5px;">${s.last_sr_no?`Sr: ${esc(s.last_sr_no)}`:''} ${s.last_letter_no||''} ${s.last_letter_file_path?`<button type="button" class="file-pill" data-view-file="${esc(s.last_letter_file_path)}" data-file-title="${esc(s.last_letter_file_name||'Letter')}">📄</button>`:''}</td><td style="font-size:11.5px;"><div>${esc(fmtDate(s.last_recording_date,true))}</div><strong>${s.approval_valid_till?esc(fmtDate(s.approval_valid_till,true)):'—'}</strong>${rem?`<div class="cell-sub">🔔 ${esc(fmtDate(rem,true))}</div>`:''}</td><td>${renderAlertStatusBadge(al.alert_status,al.days_left)}</td><td class="no-print"><div style="display:flex;gap:4px;"><button class="btn btn-soft btn-xs" data-open-rec="${s.id}">Letters</button><button class="btn btn-outline btn-xs" data-edit-sew="${s.id}">Edit</button></div></td></tr>`;
+      }).join('');
 
-      state.lastFiltered.letters = lets;
-      $('let-count-pill').textContent = `${lets.length} letters`;
-      $('letters-table-body').innerHTML = lets.length === 0
-        ? `<tr><td colspan="6"><div class="empty-state"><strong>Koi approval letter save nahi hai</strong>Upar <strong>+ Batch Letter</strong> ya kisi sewadaar ke <strong>Letters / Rec</strong> button se upload karein.</div></td></tr>`
-        : lets.map(({ l, linked }) => `
-          <tr>
-            <td><strong>${esc(l.sr_no || '—')}</strong></td>
-            <td>
-              <div class="cell-main">${esc(l.letter_no || '—')}</div>
-              <div class="cell-sub">Date: ${esc(fmtDate(l.letter_date, true))}${l.received_date ? ' • Recd: ' + esc(fmtDate(l.received_date, true)) : ''}</div>
-            </td>
-            <td style="font-size:12px;">
-              <div><strong>${esc(l.subject || 'Approval Letter')}</strong></div>
-              ${linked.length > 0 ? `<div class="cell-sub">${esc(linked.slice(0, 6).join(', '))}${linked.length > 6 ? ` (+${linked.length - 6} more)` : ''}</div>` : '<div class="cell-sub">Not linked yet</div>'}
-            </td>
-            <td>
-              ${l.file_path
-                ? `<button type="button" class="file-pill" data-view-file="${esc(l.file_path)}" data-file-title="${esc(l.file_name || l.letter_no || 'Letter')}">📄 ${esc((l.file_name || 'Open').slice(0, 22))}</button>`
-                : `<span class="badge badge-neutral">No file</span>`}
-            </td>
-            <td style="font-size:12px;color:var(--text-muted);">${esc(l.notes || '—')}</td>
-            <td class="no-print"><button class="btn btn-danger-outline btn-xs" data-del-letter="${l.id}" data-letter-path="${esc(l.file_path || '')}">Delete</button></td>
-          </tr>`).join('');
+      const lFrom=$('let-from-date').value, lTo=$('let-to-date').value, lFile=$('let-file-filter').value, lq=$('let-search').value.trim().toLowerCase();
+      let lets = state.letters.map(l => ({ l, linked: Array.from(state.letterLinkedSewadars.get(l.id)||[]) }));
+      if (lFrom) lets = lets.filter(x=>x.l.letter_date&&x.l.letter_date>=lFrom);
+      if (lTo) lets = lets.filter(x=>x.l.letter_date&&x.l.letter_date<=lTo);
+      if (lFile==='with') lets = lets.filter(x=>!!x.l.file_path); if (lFile==='without') lets = lets.filter(x=>!x.l.file_path);
+      if (lq) lets = lets.filter(x=>[x.l.sr_no,x.l.letter_no,x.l.subject,x.l.notes,x.linked.join(' ')].join(' ').toLowerCase().includes(lq));
+      state.lastFiltered.letters = lets; $('let-count-pill').textContent = `${lets.length} letters`;
+      $('sel-all-letters').checked = lets.length>0 && lets.every(x=>state.sel.letters.has(x.l.id));
+      $('letters-table-body').innerHTML = !lets.length ? `<tr><td colspan="7"><div class="empty-state"><strong>No approval letters saved</strong></div></td></tr>` : lets.map(({l,linked}) => {
+        const isSel = state.sel.letters.has(l.id);
+        return `<tr class="${isSel?'row-selected':''}"><td class="chk-col"><input type="checkbox" class="row-cb sel-cb" data-selkey="letters" value="${l.id}" ${isSel?'checked':''} /></td><td><strong>${esc(l.sr_no||'—')}</strong></td><td><div class="cell-main">${esc(l.letter_no||'—')}</div><div class="cell-sub">${esc(fmtDate(l.letter_date,true))}</div></td><td style="font-size:12px;"><strong>${esc(l.subject||'Approval Letter')}</strong>${linked.length?`<div class="cell-sub">${esc(linked.slice(0,5).join(', '))}${linked.length>5?` +${linked.length-5}`:''}</div>`:''}</td><td>${l.file_path?`<button type="button" class="file-pill" data-view-file="${esc(l.file_path)}" data-file-title="${esc(l.file_name||l.letter_no)}">📄 Open</button>`:'—'}</td><td style="font-size:11.5px;color:var(--text-muted);">${esc(l.notes||'—')}</td><td class="no-print"><button class="btn btn-danger-outline btn-xs" data-del-letter="${l.id}" data-letter-path="${esc(l.file_path||'')}">Del</button></td></tr>`;
+      }).join('');
     }
 
-    function updateReminderPreview(validId, prevId) {
-      const v = $(validId).value;
-      $(prevId).textContent = v ? `1M Reminder (auto): ${fmtDate(subtractOneMonth(v), true)}` : '';
-    }
-
+    function updateReminderPreview(validId, prevId) { const v = $(validId).value; $(prevId).textContent = v ? `1M Reminder (auto): ${fmtDate(subtractOneMonth(v), true)}` : ''; }
     function openSewadarModal(sewId = null) {
-      const s = sewId ? state.sewadars.find(x => x.id === Number(sewId)) : null;
-      $('ms-title').textContent = s ? 'Edit Sewadar' : 'Add Sewadar';
-      $('ms-id').value = s?.id || '';
-      $('ms-name').value = s?.name || '';
-      $('ms-name-en').value = s?.name_en || '';
-      $('ms-phone').value = s?.phone || '';
-      $('ms-home').value = s?.home_center || '';
-      $('ms-karta').checked = !!s?.is_karta;
-      $('ms-reader').checked = !!s?.is_reader;
-      $('ms-pathi').checked = !!s?.is_pathi;
-      $('ms-active').checked = s ? !!s.is_active : true;
-      $('ms-rec-role').value = s?.recorded_role || '';
-      $('ms-rec-status').value = s?.recording_status || 'Not Recorded';
-      $('ms-sr-no').value = s?.last_sr_no || '';
-      $('ms-letter-no').value = s?.last_letter_no || '';
-      $('ms-letter-date').value = s?.last_letter_date || '';
-      $('ms-last-rec').value = s?.last_recording_date || '';
-      $('ms-app-date').value = s?.approval_date || '';
-      $('ms-valid-till').value = s?.approval_valid_till || '';
-      $('ms-rec-notes').value = s?.recording_notes || '';
-      $('ms-delete-btn').classList.toggle('hidden', !s);
-      updateReminderPreview('ms-valid-till', 'ms-reminder-preview');
-      openModal('modal-sewadar');
+      const s = sewId ? state.sewById.get(Number(sewId)) : null;
+      $('ms-title').textContent = s ? 'Edit Sewadar' : 'Add Sewadar'; $('ms-id').value = s?.id||'';
+      $('ms-name').value = s?.name||''; $('ms-name-hi').value = s?.name_hi||'';
+      $('ms-phone').value = s?.phone||''; $('ms-home').value = s?.home_center||'';
+      $('ms-karta').checked = !!s?.is_karta; $('ms-reader').checked = !!s?.is_reader; $('ms-pathi').checked = !!s?.is_pathi; $('ms-active').checked = s?!!s.is_active:true;
+      $('ms-rec-role').value = s?.recorded_role||''; $('ms-rec-status').value = s?.recording_status||'Not Recorded';
+      $('ms-sr-no').value = s?.last_sr_no||''; $('ms-letter-no').value = s?.last_letter_no||''; $('ms-letter-date').value = s?.last_letter_date||'';
+      $('ms-last-rec').value = s?.last_recording_date||''; $('ms-app-date').value = s?.approval_date||''; $('ms-valid-till').value = s?.approval_valid_till||'';
+      $('ms-rec-notes').value = s?.recording_notes||''; $('ms-delete-btn').classList.toggle('hidden', !s);
+      updateReminderPreview('ms-valid-till', 'ms-reminder-preview'); openModal('modal-sewadar');
     }
-
     async function saveSewadar(e) {
-      e.preventDefault();
-      const id = $('ms-id').value;
-      const payload = {
-        name: $('ms-name').value.trim(), phone: $('ms-phone').value.trim(), home_center: $('ms-home').value.trim(),
-        is_karta: $('ms-karta').checked, is_reader: $('ms-reader').checked, is_pathi: $('ms-pathi').checked,
-        is_active: $('ms-active').checked, recorded_role: $('ms-rec-role').value,
-        recording_status: $('ms-rec-status').value, last_recording_date: $('ms-last-rec').value || null,
-        approval_date: $('ms-app-date').value || null, approval_valid_till: $('ms-valid-till').value || null,
-        recording_notes: $('ms-rec-notes').value.trim()
-      };
-      if (state.v2Ready) {
-        payload.name_en = $('ms-name-en').value.trim();
-        payload.last_sr_no = $('ms-sr-no').value.trim();
-        payload.last_letter_no = $('ms-letter-no').value.trim();
-        payload.last_letter_date = $('ms-letter-date').value || null;
-      }
+      e.preventDefault(); const id = $('ms-id').value;
+      const p = { name: $('ms-name').value.trim(), phone: $('ms-phone').value.trim(), home_center: $('ms-home').value.trim(), is_karta: $('ms-karta').checked, is_reader: $('ms-reader').checked, is_pathi: $('ms-pathi').checked, is_active: $('ms-active').checked, recorded_role: $('ms-rec-role').value, recording_status: $('ms-rec-status').value, last_recording_date: $('ms-last-rec').value||null, approval_date: $('ms-app-date').value||null, approval_valid_till: $('ms-valid-till').value||null, recording_notes: $('ms-rec-notes').value.trim() };
+      if (state.v2Ready) { p.name_en = p.name; p.last_sr_no = $('ms-sr-no').value.trim(); p.last_letter_no = $('ms-letter-no').value.trim(); p.last_letter_date = $('ms-letter-date').value||null; }
+      if (state.v3Ready) p.name_hi = $('ms-name-hi').value.trim();
       setLoading(true);
-      try {
-        const res = id ? await sb.from('sewadars').update(payload).eq('id', Number(id)) : await sb.from('sewadars').insert(payload);
-        if (res.error) throw res.error;
-        closeModal('modal-sewadar');
-        await loadAllData();
-        toast(id ? 'Sewadar update ho gaya!' : 'Sewadar add ho gaya!');
-      } catch (err) { toast('Error: ' + err.message, 'error'); }
-      finally { setLoading(false); }
+      try { const res = id ? await sb.from('sewadars').update(p).eq('id',Number(id)) : await sb.from('sewadars').insert(p); if (res.error) throw res.error; closeModal('modal-sewadar'); await loadAllData(); toast(id?'Sewadar updated!':'Sewadar added!'); }
+      catch (err) { toast('Error: ' + err.message, 'error'); } finally { setLoading(false); }
     }
 
     // ========= STORAGE UPLOAD & PRIVATE SIGNED URL PREVIEW =========
     async function uploadLetterFile(file, prefix) {
       if (!file) return { path: '', name: '', mime: '' };
-      if (!state.v2Ready) throw new Error('Storage bucket ready nahi hai. Pehle Supabase SQL Editor mein upgrade_v2.sql Run karein.');
+      if (!state.v2Ready) throw new Error('Storage bucket ready nahi hai. Pehle Supabase SQL Editor mein upgrade_v3.sql Run karein.');
       if (file.size > 15 * 1024 * 1024) throw new Error('File 15 MB se badi hai. Chhoti PDF/JPG upload karein.');
       const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
       const cleanPrefix = String(prefix || 'letter').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || 'letter';
@@ -3251,7 +3159,7 @@
     // Batch / Common Letter modal
     const batchPicked = new Set();
     function openBatchLetterModal() {
-      if (!state.v2Ready) { toast('Pehle Supabase mein upgrade_v2.sql Run karein.', 'warning'); return; }
+      if (!state.v2Ready) { toast('Pehle Supabase mein upgrade_v3.sql Run karein.', 'warning'); return; }
       batchPicked.clear();
       $('mbl-sr-no').value = '';
       $('mbl-letter-no').value = '';
@@ -3335,54 +3243,36 @@
     // ========= LEAVES & SUBSTITUTIONS TAB =========
     function renderLeavesTab() {
       const today = getTodayIST();
-      $('leaves-active-badge').textContent = `${state.leaves.filter(l => l.from_date <= today && today <= l.to_date).length} Active`;
-      const lsF = $('leave-status-filter').value;
-      const lrF = $('leave-role-filter').value;
-      const lq = $('leave-search').value.trim().toLowerCase();
-
-      let lList = state.leaves.map(l => ({
-        l, st: (l.from_date <= today && today <= l.to_date) ? 'active' : (l.to_date < today ? 'completed' : 'upcoming')
-      }));
-      if (lsF !== 'all') lList = lList.filter(x => x.st === lsF);
-      if (lrF !== 'all') lList = lList.filter(x => x.l.role === lrF);
-      if (lq) lList = lList.filter(x => [x.l.sewadar_name, x.l.reason || ''].join(' ').toLowerCase().includes(lq));
+      $('leaves-active-badge').textContent = `${state.leaves.filter(l=>l.from_date<=today&&today<=l.to_date).length} Active`;
+      const lsF=$('leave-status-filter').value, lrF=$('leave-role-filter').value, lq=$('leave-search').value.trim().toLowerCase();
+      let lList = state.leaves.map(l => ({ l, st: (l.from_date<=today&&today<=l.to_date)?'active':(l.to_date<today?'completed':'upcoming') }));
+      if (lsF!=='all') lList = lList.filter(x=>x.st===lsF); if (lrF!=='all') lList = lList.filter(x=>x.l.role===lrF);
+      if (lq) lList = lList.filter(x=>[x.l.sewadar_name,x.l.reason||''].join(' ').toLowerCase().includes(lq));
       state.lastFiltered.leaves = lList;
-
-      $('leaves-table-body').innerHTML = lList.length === 0
-        ? `<tr><td colspan="4"><div class="empty-state">Koi leave entry nahi hai.</div></td></tr>`
-        : lList.map(({ l, st }) => `
-          <tr>
-            <td><div class="cell-main">${esc(l.sewadar_name)}</div><div class="cell-sub">${esc(l.role || 'General')}${l.reason ? ' • ' + esc(l.reason) : ''}</div></td>
-            <td style="font-size:12px;">${esc(fmtDate(l.from_date, true))} → ${esc(fmtDate(l.to_date, true))}</td>
-            <td><span class="badge ${st === 'active' ? 'badge-warning' : st === 'completed' ? 'badge-neutral' : 'badge-info'}">${st === 'active' ? 'Active' : st === 'completed' ? 'Done' : 'Upcoming'}</span></td>
-            <td class="no-print"><button class="btn btn-danger-outline btn-xs" data-del-leave="${l.id}">Del</button></td>
-          </tr>`).join('');
+      $('sel-all-leaves').checked = lList.length>0 && lList.every(x=>state.sel.leaves.has(x.l.id)); updateBulkBar('leaves');
+      $('leaves-table-body').innerHTML = !lList.length ? `<tr><td colspan="5"><div class="empty-state">No leave entries.</div></td></tr>` : lList.map(({l,st}) => {
+        const isSel = state.sel.leaves.has(l.id);
+        return `<tr class="${isSel?'row-selected':''}"><td class="chk-col"><input type="checkbox" class="row-cb sel-cb" data-selkey="leaves" value="${l.id}" ${isSel?'checked':''} /></td><td><div class="cell-main">${esc(displaySewName(l.sewadar_name))}</div><div class="cell-sub">${esc(l.role||'General')}${l.reason?' • '+esc(l.reason):''}</div></td><td style="font-size:12px;">${esc(fmtDate(l.from_date,true))} → ${esc(fmtDate(l.to_date,true))}</td><td><span class="badge ${st==='active'?'badge-warning':st==='completed'?'badge-neutral':'badge-info'}">${st==='active'?'Active':st==='completed'?'Done':'Upcoming'}</span></td><td class="no-print"><button class="btn btn-danger-outline btn-xs" data-del-leave="${l.id}">Del</button></td></tr>`;
+      }).join('');
 
       if (!$('subs-month').value) $('subs-month').value = getMonthIST();
-      const sm = $('subs-month').value;
-      const srF = $('sub-role-filter').value;
-      const sq = $('sub-search').value.trim().toLowerCase();
+      const sm=$('subs-month').value, srF=$('sub-role-filter').value, sq=$('sub-search').value.trim().toLowerCase();
       let sList = state.substitutions;
-      if (sm) sList = sList.filter(s => (s.satsang_date || '').startsWith(sm));
-      if (srF !== 'all') sList = sList.filter(s => s.role === srF);
-      if (sq) sList = sList.filter(s => [s.center_name, s.original_name, s.substitute_name, s.reason].join(' ').toLowerCase().includes(sq));
+      if (sm) sList = sList.filter(s=>(s.satsang_date||'').startsWith(sm)); if (srF!=='all') sList = sList.filter(s=>s.role===srF);
+      if (sq) sList = sList.filter(s=>[s.center_name,s.original_name,s.substitute_name,s.reason].join(' ').toLowerCase().includes(sq));
       state.lastFiltered.subs = sList;
-
-      $('subs-table-body').innerHTML = sList.length === 0
-        ? `<tr><td colspan="4"><div class="empty-state">Is filter par koi substitution nahi hai.</div></td></tr>`
-        : sList.map(s => `
-          <tr>
-            <td><div class="cell-main">${esc(s.center_name)}</div><div class="cell-sub">${esc(fmtDate(s.satsang_date, true))}</div></td>
-            <td><span class="badge badge-info">${esc(s.role)}</span><div class="cell-sub">${esc(s.original_name || '—')} → <strong>${esc(s.substitute_name)}</strong></div></td>
-            <td style="font-size:12px;color:var(--text-muted);">${esc(s.reason || '—')}</td>
-            <td class="no-print"><button class="btn btn-danger-outline btn-xs" data-del-sub="${s.id}">Del</button></td>
-          </tr>`).join('');
+      $('sel-all-subs').checked = sList.length>0 && sList.every(s=>state.sel.subs.has(s.id)); updateBulkBar('subs');
+      $('subs-table-body').innerHTML = !sList.length ? `<tr><td colspan="5"><div class="empty-state">No substitutions found.</div></td></tr>` : sList.map(s => {
+        const isSel = state.sel.subs.has(s.id);
+        return `<tr class="${isSel?'row-selected':''}"><td class="chk-col"><input type="checkbox" class="row-cb sel-cb" data-selkey="subs" value="${s.id}" ${isSel?'checked':''} /></td><td><div class="cell-main"><span class="loc-highlight sm">${esc(displayCenterName(s.center_name))}</span></div><div class="cell-sub">${esc(fmtDate(s.satsang_date,true))}</div></td><td><span class="badge badge-info">${esc(s.role)}</span><div class="cell-sub">${esc(displaySewName(s.original_name||'—'))} → <strong>${esc(displaySewName(s.substitute_name))}</strong></div></td><td style="font-size:12px;color:var(--text-muted);">${esc(s.reason||'—')}</td><td class="no-print"><button class="btn btn-danger-outline btn-xs" data-del-sub="${s.id}">Del</button></td></tr>`;
+      }).join('');
     }
 
     // ========= OFFICIAL REPORT FORMAT SETTINGS =========
     function openReportSettingsModal() {
       const s = state.settings;
-      $('rs-lang').value = s.lang || 'hi';
+      $('rs-lang').value = s.lang || 'en';
+      $('rs-export-lang').value = s.export_lang || 'hi';
       $('rs-rev-style').value = s.revised_style || 'en';
       $('rs-orient').value = s.orientation || 'landscape';
       $('rs-org-hi').value = s.org_hi || '';
@@ -3413,6 +3303,7 @@
       e.preventDefault();
       state.settings = {
         lang: $('rs-lang').value,
+        export_lang: $('rs-export-lang').value,
         revised_style: $('rs-rev-style').value,
         orientation: $('rs-orient').value,
         org_hi: $('rs-org-hi').value.trim(),
@@ -3861,7 +3752,7 @@
     }
 
     function exportStandardReport(section, format) {
-      const lang = state.settings.lang;
+      const lang = state.settings.export_lang || state.settings.lang;
       const hdr = getHeaderStrings(lang);
       const today = getTodayIST();
       const baseMeta = [`${lang === 'hi' ? 'दिनांक' : 'Date'}: ${fmtDateDMY(today)} | Ref: ${state.settings.ref_no || '—'}`];
@@ -3908,6 +3799,22 @@
         ]);
         tables = [{ headers: h, rows, colWeights: [0.4, 1.8, 1.2, 1.3, 1.0, 1.2, 0.8] }];
         xlsxSheets = [{ name: 'Centers', headers: h, rows }];
+      } else if (section === 'sewadars' && state.sewSub === 'grouped' && state.lastFiltered.sewadarGroups.length) {
+        docTitle = lang==='hi'?'सेवादार सूची (सत्संग घरवार — सत्संगकर्ता / वाचक / पाठी)':'Sewadars List (By Satsang Ghar — Karta / Reader / Pathi)';
+        const h = lang==='hi'?['#','नाम','पद','मोबाइल','Sr. No.','लेटर नं.','वैधता','स्थिति']:['#','Name','Designation','Phone','Sr. No.','Letter No.','Valid Till','Status'];
+        tables = state.lastFiltered.sewadarGroups.map(g => {
+          const lbl = displayCenterName(g.centerKey, lang);
+          const rows = g.items.map(({s,al},i)=>[String(i+1), displaySewName(s,lang), [s.is_karta&&(lang==='hi'?'सत्संगकर्ता':'Satsang Karta'),s.is_reader&&(lang==='hi'?'वाचक':'Reader'),s.is_pathi&&(lang==='hi'?'पाठी':'Pathi')].filter(Boolean).join(', '), s.phone||'', s.last_sr_no||'', s.last_letter_no||'', s.approval_valid_till?fmtDateDMY(s.approval_valid_till):'', al.alert_status]);
+          rows.push({ fill:'F6F4EF', cells:['','', `${lang==='hi'?'सत्संगकर्ता':'Karta'}: ${g.kCount} | ${lang==='hi'?'वाचक':'Reader'}: ${g.rCount} | ${lang==='hi'?'पाठी':'Pathi'}: ${g.pCount}`, `${lang==='hi'?'कुल':'Total'}: ${g.total}`,'','','',''] });
+          return { heading: `${lbl} (${g.total})`, headers: h, rows, colWeights:[0.4,1.9,1.4,1.0,0.7,1.1,0.9,1.0] };
+        });
+        const flatRows = [];
+        state.lastFiltered.sewadarGroups.forEach(g => {
+          const lbl = displayCenterName(g.centerKey, lang);
+          g.items.forEach(({s,al},i) => flatRows.push([lbl, String(i+1), displaySewName(s,lang), [s.is_karta?'Satsang Karta':'',s.is_reader?'Reader':'',s.is_pathi?'Pathi':''].filter(Boolean).join(', '), s.phone||'', s.last_sr_no||'', s.last_letter_no||'', s.approval_valid_till?fmtDateDMY(s.approval_valid_till):'', al.alert_status]));
+          flatRows.push([lbl, '', `SUBTOTAL: Karta ${g.kCount} | Reader ${g.rCount} | Pathi ${g.pCount}`, `TOTAL: ${g.total}`, '','','','','']);
+        });
+        xlsxSheets = [{ name: 'By Satsang Ghar', headers: ['Satsang Ghar','#','Name','Designation','Phone','Sr No','Letter No','Valid Till','Status'], rows: flatRows }];
       } else if (section === 'sewadars') {
         docTitle = lang === 'hi' ? 'सेवादार एवं रिकॉर्डिंग अप्रूवल रजिस्टर' : 'Sewadars & Recording Approval Register';
         const h = lang === 'hi'
@@ -3979,7 +3886,7 @@
       const { latest, diffs } = computeMonthDiff(monthKey);
       $('mre-format').value = defaultFormat;
       $('mre-scope').value = state.rosterView === 'month' ? 'month' : 'current';
-      $('mre-lang').value = state.settings.lang || 'hi';
+      $('mre-lang').value = state.settings.export_lang || 'hi';
       $('mre-rev-mode').value = 'auto';
       $('mre-custom-wrap').classList.add('hidden');
       $('mre-custom-label').value = '';
@@ -3992,7 +3899,7 @@
 
       if (!state.v2Ready) {
         $('mre-status-box').className = 'alert-box alert-warn';
-        $('mre-status-box').textContent = 'upgrade_v2.sql run hone ke baad revision snapshots database mein save honge. Abhi export normally chalega.';
+        $('mre-status-box').textContent = 'upgrade_v3.sql run hone ke baad revision snapshots database mein save honge. Abhi export normally chalega.';
         $('mre-save-rev').disabled = true;
       } else if (!latest) {
         $('mre-status-box').className = 'alert-box alert-info';
@@ -4113,7 +4020,7 @@
       const { diffs } = computeMonthDiff(monthKey);
       $('mrh-sub').textContent = `${list.length} saved versions • ${diffs.length} pending changes since last issue`;
       if (!state.v2Ready) {
-        $('mrh-body').innerHTML = `<div class="alert-box alert-warn">Pehle Supabase mein <code>upgrade_v2.sql</code> Run kijiye.</div>`;
+        $('mrh-body').innerHTML = `<div class="alert-box alert-warn">Pehle Supabase mein <code>upgrade_v3.sql</code> Run kijiye.</div>`;
       } else {
         let html = '';
         if (diffs.length > 0) {
@@ -4505,11 +4412,179 @@
       $('btn-dismiss-v2').addEventListener('click', () => $('v2-upgrade-banner').classList.add('hidden'));
       $('btn-report-settings').addEventListener('click', openReportSettingsModal);
       $('form-report-settings').addEventListener('submit', saveReportSettings);
-      $('btn-report-lang').addEventListener('click', async () => {
-        state.settings.lang = state.settings.lang === 'hi' ? 'en' : 'hi';
-        saveLocalSettings(); updateLangButton(); renderAll();
-        if (state.v2Ready) sb.from('app_settings').upsert({ id: 1, settings_json: state.settings, updated_at: new Date().toISOString() });
+      // V3: Initialize AM/PM pickers
+      ['mr','mcs','mcw'].forEach(p => { initTimePicker(p); });
+      document.body.addEventListener('click', (e) => {
+        const ab = e.target.closest('.ampm-btn');
+        if (ab) {
+          const tgt = ab.dataset.target, ap = ab.dataset.ampm;
+          $(`${tgt}-ampm`).value = ap;
+          document.querySelectorAll(`.ampm-btn[data-target="${tgt}"]`).forEach(x => x.classList.toggle('active', x.dataset.ampm === ap));
+          if (tgt === 'mr') refreshRosterInputWarnings();
+          return;
+        }
+        const cs = e.target.closest('[data-clear-sel]');
+        if (cs) { clearSel(cs.dataset.clearSel); return; }
       });
+
+      // V3: Separate View (EN/HI) & Export (EN/HI) toggles
+      document.querySelectorAll('[data-setlang]').forEach(b => b.addEventListener('click', () => {
+        state.settings.lang = b.dataset.setlang; saveLocalSettings(); renderAll();
+        if (state.v2Ready) sb.from('app_settings').upsert({ id:1, settings_json: state.settings, updated_at: new Date().toISOString() });
+      }));
+      document.querySelectorAll('[data-setexplang]').forEach(b => b.addEventListener('click', () => {
+        state.settings.export_lang = b.dataset.setexplang; saveLocalSettings(); syncLangPills();
+        if (state.v2Ready) sb.from('app_settings').upsert({ id:1, settings_json: state.settings, updated_at: new Date().toISOString() });
+        toast(`Export language set to ${b.dataset.setexplang==='hi'?'Hindi':'English'}`);
+      }));
+
+      // V3: Special Satsang buttons + modal controls
+      $('dash-add-special').addEventListener('click', () => openNewSpecialModal(getTodayIST()));
+      $('btn-add-special').addEventListener('click', () => openNewSpecialModal($('roster-date').value));
+      $('mr-session-type').addEventListener('change', () => {
+        const isSp = $('mr-session-type').value === 'Special';
+        $('mr-special-wrap').classList.toggle('hidden', !isSp);
+        refreshRosterInputWarnings();
+      });
+      $('mr-date').addEventListener('change', () => { updateMrDayHint(); refreshRosterInputWarnings(); });
+      $('mr-center-select').addEventListener('change', refreshRosterInputWarnings);
+      ['mr-hr','mr-min'].forEach(id => $(id).addEventListener('change', refreshRosterInputWarnings));
+      $('mr-delete-slot').addEventListener('click', async () => {
+        const rid = Number($('mr-roster-id').value); if (!rid) return;
+        if (!confirm('Delete this roster / Special Satsang entry?')) return;
+        setLoading(true); const { error } = await sb.from('roster').delete().eq('id', rid); setLoading(false);
+        if (error) { toast(error.message, 'error'); return; }
+        closeModal('modal-roster'); await ensureRosterMonthLoaded($('mr-date').value.slice(0,7), true); renderAll(); toast('Deleted.');
+      });
+
+      // V3: Row checkbox delegation & Select-All checkboxes
+      document.body.addEventListener('change', (e) => {
+        const cb = e.target.closest('.sel-cb');
+        if (cb) {
+          const k = cb.dataset.selkey;
+          const v = (k === 'roster') ? cb.value : Number(cb.value);
+          if (cb.checked) state.sel[k].add(v); else state.sel[k].delete(v);
+          cb.closest('tr')?.classList.toggle('row-selected', cb.checked);
+          updateBulkBar(k);
+          return;
+        }
+        const gcb = e.target.closest('.sel-center-grp');
+        if (gcb) {
+          const grp = state.lastFiltered.sewadarGroups.find(g => g.centerKey === gcb.dataset.centerKey);
+          if (grp) {
+            grp.items.forEach(({ s }) => gcb.checked ? state.sel.sewadars.add(s.id) : state.sel.sewadars.delete(s.id));
+            renderSewadarsTab();
+          }
+          return;
+        }
+      });
+
+      const wireSelAll = (id, key, getVals, rerender) => {
+        const el = $(id); if (!el) return;
+        el.addEventListener('change', () => {
+          getVals().forEach(v => el.checked ? state.sel[key].add(v) : state.sel[key].delete(v));
+          rerender();
+        });
+      };
+      wireSelAll('sel-all-roster', 'roster', () => state.lastFiltered.roster.map(s=>s.key), renderRosterTab);
+      wireSelAll('sel-all-free', 'free', () => state.lastFiltered.free.map(x=>x.s.id), renderFreeTab);
+      wireSelAll('sel-all-centers', 'centers', () => state.lastFiltered.centers.map(c=>c.id), renderCentersTab);
+      wireSelAll('sel-all-sewadars', 'sewadars', () => state.lastFiltered.sewadars.map(x=>x.s.id), renderSewadarsTab);
+      wireSelAll('sel-all-sewadars-flat', 'sewadars', () => state.lastFiltered.sewadars.map(x=>x.s.id), renderSewadarsTab);
+      wireSelAll('sel-all-letters', 'letters', () => state.lastFiltered.letters.map(x=>x.l.id), renderSewadarsTab);
+      wireSelAll('sel-all-leaves', 'leaves', () => state.lastFiltered.leaves.map(x=>x.l.id), renderLeavesTab);
+      wireSelAll('sel-all-subs', 'subs', () => state.lastFiltered.subs.map(s=>s.id), renderLeavesTab);
+
+      // V3: Bulk Action Buttons
+      $('bulk-sew-active').addEventListener('click', async () => {
+        const ids = Array.from(state.sel.sewadars); if (!ids.length) return;
+        setLoading(true); const { error } = await sb.from('sewadars').update({ is_active: true }).in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('sewadars'); await loadAllData(); toast(`${ids.length} marked Active!`);
+      });
+      $('bulk-sew-inactive').addEventListener('click', async () => {
+        const ids = Array.from(state.sel.sewadars); if (!ids.length) return;
+        setLoading(true); const { error } = await sb.from('sewadars').update({ is_active: false }).in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('sewadars'); await loadAllData(); toast(`${ids.length} marked Inactive!`);
+      });
+      $('bulk-sew-delete').addEventListener('click', async () => {
+        const ids = Array.from(state.sel.sewadars); if (!ids.length || !confirm(`Delete ${ids.length} selected sewadars & their recording history?`)) return;
+        setLoading(true); const { error } = await sb.from('sewadars').delete().in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('sewadars'); await loadAllData(); toast(`${ids.length} deleted.`);
+      });
+      $('bulk-sew-export').addEventListener('click', () => {
+        const rows = state.sewadars.filter(s=>state.sel.sewadars.has(s.id)).map(s=>[s.home_center||'', s.name, s.name_hi||'', [s.is_karta&&'Satsang Karta',s.is_reader&&'Reader',s.is_pathi&&'Pathi'].filter(Boolean).join(', '), s.phone||'', s.last_sr_no||'', s.last_letter_no||'', s.approval_valid_till||'']);
+        generateXlsxReport({ filename: `selected-sewadars-${getTodayIST()}.xlsx`, docTitle: 'Selected Sewadars', sheets:[{ name:'Selected', headers:['Satsang Ghar','Name (EN)','Name (HI)','Designation','Phone','Sr No','Letter No','Valid Till'], rows }] });
+      });
+
+      const bulkCenterUpd = async (patch, msg) => {
+        const ids = Array.from(state.sel.centers); if (!ids.length) return;
+        setLoading(true); const { error } = await sb.from('centers').update(patch).in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('centers'); await loadAllData(); toast(`${ids.length} ${msg}`);
+      };
+      $('bulk-centers-wed-on').addEventListener('click', () => bulkCenterUpd({ has_wednesday: true }, 'Wed ON'));
+      $('bulk-centers-wed-off').addEventListener('click', () => bulkCenterUpd({ has_wednesday: false }, 'Wed OFF'));
+      $('bulk-centers-active').addEventListener('click', () => bulkCenterUpd({ is_active: true }, 'Active'));
+      $('bulk-centers-inactive').addEventListener('click', () => bulkCenterUpd({ is_active: false }, 'Inactive'));
+      $('bulk-centers-delete').addEventListener('click', async () => {
+        const ids = Array.from(state.sel.centers); if (!ids.length || !confirm(`Delete ${ids.length} selected locations AND their linked roster rows?`)) return;
+        setLoading(true); const { error } = await sb.from('centers').delete().in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('centers'); await loadAllData(); toast(`${ids.length} locations deleted.`);
+      });
+
+      $('bulk-roster-delete').addEventListener('click', async () => {
+        const ids = state.lastFiltered.roster.filter(s => state.sel.roster.has(s.key) && s.rosterId).map(s => s.rosterId);
+        if (!ids.length) { toast('Selected rows have no saved duties to delete.', 'warning'); return; }
+        if (!confirm(`Delete ${ids.length} saved roster entries?`)) return;
+        setLoading(true); const { error } = await sb.from('roster').delete().in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('roster'); await loadAllData(); toast(`${ids.length} roster entries deleted.`);
+      });
+      $('bulk-roster-cassette').addEventListener('click', async () => {
+        const selRows = state.lastFiltered.roster.filter(s => state.sel.roster.has(s.key));
+        if (!selRows.length || !confirm(`Mark ${selRows.length} selected slots as Cassette?`)) return;
+        const onConf = state.v3Ready ? 'center_id,satsang_date,session_slot' : 'center_id,satsang_date';
+        const payloads = selRows.map(s => {
+          const p = { center_id: s.center.id, satsang_date: s.date, day_type: s.day, satsang_time: s.time, is_cassette: true, karta:'', reader:'', pathi:'', notes: s.day==='Wednesday'?state.settings.audio_note_wed:state.settings.audio_note_sun, updated_at: new Date().toISOString() };
+          if (state.v3Ready) { p.session_slot = s.sessionSlot||'Regular'; p.is_special = !!s.isSpecial; p.special_label = s.specialLabel||''; }
+          return p;
+        });
+        setLoading(true); const { error } = await sb.from('roster').upsert(payloads, { onConflict: onConf }); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('roster'); await loadAllData(); toast(`${selRows.length} marked Cassette!`);
+      });
+      $('bulk-roster-export').addEventListener('click', () => {
+        const rows = state.lastFiltered.roster.filter(s=>state.sel.roster.has(s.key)).map(s=>[fmtDateDMY(s.date), s.day, s.time, s.center.name, s.isSpecial?'Special':s.isCassette?'Cassette':'Regular', s.karta, s.reader, s.pathi, s.notes]);
+        generateXlsxReport({ filename:`selected-roster-${getTodayIST()}.xlsx`, docTitle:'Selected Roster Entries', sheets:[{ name:'Roster', headers:['Date','Day','Time','Location','Mode','Karta','Reader','Pathi','Notes'], rows }] });
+      });
+
+      $('bulk-free-wa').addEventListener('click', () => {
+        const picked = state.lastFiltered.free.filter(x=>state.sel.free.has(x.s.id));
+        const lines = [`*Free Sewadars (${picked.length})*`, ...picked.map((x,i)=>`${i+1}. ${displaySewName(x.s)} (${displayCenterName(x.s.home_center||'')})`)];
+        navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('Copied selected sewadars!'));
+      });
+      $('bulk-free-export').addEventListener('click', () => {
+        const rows = state.lastFiltered.free.filter(x=>state.sel.free.has(x.s.id)).map(x=>[displaySewName(x.s), displayCenterName(x.s.home_center||''), [x.s.is_karta&&'Karta',x.s.is_reader&&'Reader',x.s.is_pathi&&'Pathi'].filter(Boolean).join(', '), x.s.phone||'', x.count]);
+        generateXlsxReport({ filename:`selected-free-${getTodayIST()}.xlsx`, docTitle:'Selected Free Sewadars', sheets:[{ name:'Free', headers:['Name','Satsang Ghar','Designation','Phone','Duties'], rows }] });
+      });
+
+      $('bulk-let-delete').addEventListener('click', async () => {
+        const ids = Array.from(state.sel.letters); if (!ids.length || !confirm(`Delete ${ids.length} selected approval letters?`)) return;
+        const paths = state.letters.filter(l=>state.sel.letters.has(l.id)&&l.file_path).map(l=>l.file_path);
+        setLoading(true);
+        if (paths.length) await sb.storage.from(LETTER_BUCKET).remove(paths);
+        const { error } = await sb.from('approval_letters').delete().in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('letters'); await loadAllData(); toast(`${ids.length} letters deleted.`);
+      });
+      $('bulk-leaves-delete').addEventListener('click', async () => {
+        const ids = Array.from(state.sel.leaves); if (!ids.length || !confirm(`Delete ${ids.length} selected leaves?`)) return;
+        setLoading(true); const { error } = await sb.from('leaves').delete().in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('leaves'); await loadAllData(); toast(`${ids.length} leaves deleted.`);
+      });
+      $('bulk-subs-delete').addEventListener('click', async () => {
+        const ids = Array.from(state.sel.subs); if (!ids.length || !confirm(`Delete ${ids.length} selected substitutions?`)) return;
+        setLoading(true); const { error } = await sb.from('substitutions').delete().in('id', ids); setLoading(false);
+        if (error) { toast(error.message,'error'); return; } clearSel('subs'); await loadAllData(); toast(`${ids.length} substitutions deleted.`);
+      });
+
+
 
       // Navigation & modals
       document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -4740,6 +4815,9 @@
       document.body.addEventListener('click', async (e) => {
         const vf = e.target.closest('[data-view-file]');
         if (vf) { previewLetterFile(vf.dataset.viewFile, vf.dataset.fileTitle); return; }
+
+        const editSlotKey = e.target.closest('[data-edit-slot]');
+        if (editSlotKey) { openRosterModalFromSlot(editSlotKey.dataset.editSlot); return; }
 
         const editSlot = e.target.closest('[data-edit-center]');
         if (editSlot) { openRosterModal(editSlot.dataset.editCenter, editSlot.dataset.editDate, editSlot.dataset.editDay, editSlot.dataset.editTime); return; }
